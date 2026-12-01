@@ -25,9 +25,9 @@
       <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M9 25V7h8.5a6 6 0 0 1 0 12H13" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       ProjectHub
     </a>
-    <nav class="nav-links" id="navLinks">
+    <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
       <a href="#como-funciona">Cómo funciona</a>
-      <a href="#uso">Uso diario</a>
+      <a href="#uso">Uso y ejemplos</a>
       <a href="#tokens">Ahorro de tokens</a>
       <a href="#herramientas">Herramientas</a>
       <a href="#cli">Comandos</a>
@@ -135,6 +135,7 @@
         <span class="num">02</span>
         <h3>Un servidor MCP</h3>
         <p>Da a la IA acceso a cualquier proyecto por su nombre (vale un prefijo) y le dice qué hacer en cada situación: cada aviso llega con la instrucción exacta. Funciona igual en cualquier cliente que hable MCP.</p>
+        <p><a class="detail-link" href="#mcp">Entender cómo funciona MCP</a></p>
       </div>
       <div class="card reveal">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
@@ -142,6 +143,19 @@
         <h3>Un dashboard local</h3>
         <p>Todos tus proyectos de un vistazo: prioridad, stack, estado git y siguiente paso. Abre cada uno en VS Code o en la terminal, marca pasos y sincroniza tus equipos con un botón.</p>
       </div>
+    </div>
+
+    <div class="section-addition reveal" id="mcp">
+      <div class="sec-head subhead">
+        <h3>¿Qué es MCP?</h3>
+        <p><strong>MCP</strong> significa <em>Model Context Protocol</em>. Es un estándar abierto para que una aplicación de IA descubra herramientas y pueda pedirles información o acciones concretas.</p>
+      </div>
+      <ol class="mcp-route">
+        <li><b>Cliente de IA</b><p>Recibe tu pregunta en Codex, Claude Code, Cursor u otro cliente compatible.</p></li>
+        <li><b>Servidor MCP</b><p>ProjectHub recibe una llamada con el nombre del proyecto o la tarea.</p></li>
+        <li><b>Tus repositorios</b><p>Lee las fichas y el estado de Git, y devuelve el resumen al cliente.</p></li>
+      </ol>
+      <p class="addition-note">Por ejemplo, «Retoma la tarea de registro» puede convertirse en una llamada a <code>get_project_context</code>. ProjectHub se ejecuta en tu equipo. El cliente recibe el resultado y, si usas un modelo remoto, puede incorporarlo al contexto que envía al proveedor. <a class="detail-link" href="https://modelcontextprotocol.io/docs/getting-started/intro">Documentación del protocolo</a>.</p>
     </div>
   </div>
 </section>
@@ -186,6 +200,64 @@
         <p>Sesiones anotadas y commits sin anotar de todos tus proyectos, día a día. Ideal para un informe o una reunión.</p>
       </div>
     </div>
+
+    <div class="section-addition reveal" id="ejemplos">
+      <div class="sec-head subhead">
+        <h3>Ejemplos que puedes probar en tu chat</h3>
+        <p>Las respuestas son ilustrativas. Usa los nombres de tus proyectos y el asistente elegirá la herramienta según lo que le pidas.</p>
+      </div>
+      <div class="grid g2">
+        <article class="card example">
+          <h4>Retomar una tarea de código</h4>
+          <div class="example-prompt">
+            <div class="example-meta"><b>Tu mensaje</b><button type="button" class="copy" data-copy="Retoma el cambio en el registro de clientes de ProjectHub. Dame el código, la prueba y cómo validarlo." aria-label="Copiar mensaje">Copiar</button></div>
+            <p>Retoma el cambio en el registro de clientes de ProjectHub. Dame el código, la prueba y cómo validarlo.</p>
+          </div>
+          <div class="example-response">
+            <b>Respuesta de ejemplo</b>
+            <p>Punto de partida: <code>instalar.mjs</code>. La prueba de registro está en <code>test/multi.test.mjs</code>. Revisa también dónde la landing explica <code>--clientes</code>. Validación disponible: <code>npm test</code>.</p>
+          </div>
+          <samp>get_project_context</samp>
+        </article>
+        <article class="card example">
+          <h4>Encontrar código, pruebas y documentación</h4>
+          <div class="example-prompt">
+            <div class="example-meta"><b>Tu mensaje</b><button type="button" class="copy" data-copy="Busca dónde se usa --clientes en ProjectHub y en la landing. Dame solo las referencias más útiles." aria-label="Copiar mensaje">Copiar</button></div>
+            <p>Busca dónde se usa --clientes en ProjectHub y en la landing. Dame solo las referencias más útiles.</p>
+          </div>
+          <div class="example-response">
+            <b>Respuesta de ejemplo</b>
+            <p>El instalador declara la opción en <code>instalar.mjs</code>. La guía está en el <code>README.md</code> y el ejemplo de la web, en <code>landingProjectHub/index.html</code>. Cada coincidencia incluye archivo y línea para que puedas ir directamente.</p>
+          </div>
+          <samp>search · en: todo</samp>
+        </article>
+        <article class="card example">
+          <h4>Ver qué trabajo está listo</h4>
+          <div class="example-prompt">
+            <div class="example-meta"><b>Tu mensaje</b><button type="button" class="copy" data-copy="Muéstrame qué tareas puedo empezar y qué bloquea la actualización de la guía." aria-label="Copiar mensaje">Copiar</button></div>
+            <p>Muéstrame qué tareas puedo empezar y qué bloquea la actualización de la guía.</p>
+          </div>
+          <div class="example-response">
+            <b>Respuesta de ejemplo</b>
+            <p><code>landingProjectHub/guia</code> espera a <code>ProjectHub/registro-mcp</code>. Cuando la tarea de registro figure como hecha, la guía pasará a estar lista.</p>
+          </div>
+          <samp>list_projects · tareas: true</samp>
+        </article>
+        <article class="card example">
+          <h4>Revisar el PR y dejar un relevo</h4>
+          <div class="example-prompt">
+            <div class="example-meta"><b>Tu mensaje</b><button type="button" class="copy" data-copy="Revisa el PR vinculado a registro-mcp y deja un relevo con lo que falte para terminar." aria-label="Copiar mensaje">Copiar</button></div>
+            <p>Revisa el PR vinculado a registro-mcp y deja un relevo con lo que falte para terminar.</p>
+          </div>
+          <div class="example-response">
+            <b>Respuesta de ejemplo</b>
+            <p>El PR espera revisión y la comprobación de CI está pendiente. En el relevo queda el siguiente paso: revisar el resultado y anotar qué se pudo verificar antes del cierre.</p>
+          </div>
+          <samp>get_project_context · save_handoff</samp>
+        </article>
+      </div>
+      <p class="addition-note">Las tareas, la búsqueda combinada y el seguimiento de PR están disponibles <a href="#desde-el-codigo">desde el código en GitHub</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -201,27 +273,49 @@
       <div class="stat reveal">
         <div class="label">Panorama de todos los proyectos</div>
         <div class="vals"><span class="before">13.500</span><span class="after">1.300</span><span class="unit">tokens</span></div>
-        <div class="bar"><span data-w="10"></span></div>
+        <div class="bar"><span style="--bar-width:10%"></span></div>
         <div class="save">−90 %</div>
       </div>
       <div class="stat reveal">
         <div class="label">Retomar un proyecto (media)</div>
         <div class="vals"><span class="before">2.100</span><span class="after">310</span><span class="unit">tokens</span></div>
-        <div class="bar"><span data-w="15"></span></div>
+        <div class="bar"><span style="--bar-width:15%"></span></div>
         <div class="save">−85 %</div>
       </div>
       <div class="stat reveal">
         <div class="label">Definiciones de las herramientas</div>
         <div class="vals"><span class="before">3.500</span><span class="after">1.600</span><span class="unit">tokens</span></div>
-        <div class="bar"><span data-w="46"></span></div>
+        <div class="bar"><span style="--bar-width:46%"></span></div>
         <div class="save">−54 %</div>
       </div>
       <div class="stat reveal">
         <div class="label">Instrucciones del servidor</div>
         <div class="vals"><span class="before">400</span><span class="after">170</span><span class="unit">tokens</span></div>
-        <div class="bar"><span data-w="43"></span></div>
+        <div class="bar"><span style="--bar-width:43%"></span></div>
         <div class="save">−57 %</div>
       </div>
+    </div>
+    <p class="addition-note reveal">Mediciones históricas del autor en sus proyectos. Comparan mejoras anteriores del contexto breve.</p>
+    <div class="section-addition reveal">
+      <div class="sec-head subhead">
+        <h3>Menos consultas para hacer el mismo trabajo</h3>
+        <p>Medimos dos flujos locales con el cambio real del instalador de ProjectHub. La primera consulta recuperó el código, la prueba, la documentación y el comando de validación.</p>
+      </div>
+      <div class="grid g2">
+        <article class="stat benchmark">
+          <h4>Retomar el cambio del instalador</h4>
+          <p class="vals"><span class="before">3.008</span><span class="after">1.963</span><span class="unit">tokens estimados</span></p>
+          <p class="save">−35 %</p>
+          <dl><div><dt>Llamadas</dt><dd>4 → 1</dd></div><div><dt>Mediana con caché caliente</dt><dd>225 → 75 ms</dd></div></dl>
+        </article>
+        <article class="stat benchmark">
+          <h4>Encontrar código y pruebas</h4>
+          <p class="vals"><span class="before">2.207</span><span class="after">1.979</span><span class="unit">tokens estimados</span></p>
+          <p class="save">−10 %</p>
+          <dl><div><dt>Llamadas</dt><dd>2 → 1</dd></div><div><dt>Mediana con caché caliente</dt><dd>86 → 17 ms</dd></div></dl>
+        </article>
+      </div>
+      <p class="addition-note">Contamos las definiciones MCP y el contenido de todas las llamadas y respuestas. Estimamos un token por cada cuatro caracteres. Los tiempos se midieron en la misma máquina con la caché caliente. El coste real depende del modelo y del contexto de cada sesión.</p>
     </div>
     <div class="points reveal">
       <div><b>Contexto breve y en texto</b><span>Avisos, qué hacer ahora, estado, tres pasos y la última sesión, sin nada repetido ni el peso de JSON.</span></div>
@@ -275,14 +369,14 @@
       <p>Cada una con opciones en vez de herramientas nuevas: menos definiciones que cargar en cada conversación. Además trae cuatro <em>prompts</em> (<code>proyectos</code>, <code>retomar</code>, <code>cerrar</code>, <code>relevo</code>) con el procedimiento completo.</p>
     </div>
     <div class="tools">
-      <div class="tool reveal"><code>list_projects</code><p>Panorama en una tabla: estado git, siguiente paso, avisos que importan hoy, proyecto recomendado y repos de GitHub sin clonar.</p></div>
-      <div class="tool reveal"><code>get_project_context</code><p>Todo lo necesario para retomar, en texto: avisos (el primero manda), qué hacer ahora, relevo, estado, pasos y última sesión.</p><div class="opts"><span>detalle: breve | git | completo</span><span>contexto</span><span>diff</span></div></div>
-      <div class="tool reveal"><code>update_status</code><p>Guarda el progreso en <code>STATUS.md</code>: sesión, pasos hechos y nuevos, estado, decisiones y problemas. También prioridad y descripción.</p></div>
-      <div class="tool reveal"><code>save_handoff</code><p>Deja un relevo con el trabajo a medias para otro chat u otro equipo: qué se hacía, qué falta y qué archivos quedan sin commit.</p></div>
+      <div class="tool reveal"><code>list_projects</code><p>Panorama de proyectos, avisos y repos sin clonar. Muestra las tareas listas, las que esperan revisión y los bloqueos entre proyectos.</p><div class="opts"><span>tareas</span><span>actualizar</span></div></div>
+      <div class="tool reveal"><code>get_project_context</code><p>Retoma un proyecto o una tarea con el siguiente paso, bloqueos y hasta tres referencias candidatas. Puede consultar GitHub o reutilizar datos en caché.</p><div class="opts"><span>tarea</span><span>actualizar</span><span>github</span><span>detalle: breve | git | completo</span><span>contexto</span><span>diff</span></div></div>
+      <div class="tool reveal"><code>update_status</code><p>Guarda el progreso en <code>STATUS.md</code>, actualiza tareas, prioridad y descripción, y registra los resultados de pruebas aportados por el cliente.</p><div class="opts"><span>tarea</span><span>pruebas</span></div></div>
+      <div class="tool reveal"><code>save_handoff</code><p>Deja un relevo para otro chat o equipo: tarea, punto exacto, siguiente paso y resultados de pruebas.</p><div class="opts"><span>tarea</span><span>pruebas</span></div></div>
       <div class="tool reveal"><code>get_project_map</code><p>La estructura del proyecto en pocas líneas: carpetas, scripts y archivos principales con su descripción.</p><div class="opts"><span>path</span></div></div>
-      <div class="tool reveal"><code>search</code><p>Busca en lo anotado (decisiones, problemas, sesiones, también antiguas) o en el código de uno o todos tus proyectos.</p><div class="opts"><span>en: notas | codigo</span><span>regex</span></div></div>
+      <div class="tool reveal"><code>search</code><p>Busca en notas, código, pruebas, documentación y commits. Acota por repo, ruta o tipo y abre referencias concretas.</p><div class="opts"><span>en: notas | codigo | todo</span><span>ruta</span><span>tipo</span></div></div>
       <div class="tool reveal"><code>read_project_file</code><p>Lee un archivo de cualquier proyecto, entero, por rango de líneas o, en Markdown, solo un apartado. Bloquea <code>.env</code> y claves.</p><div class="opts"><span>desde / hasta</span><span>seccion</span></div></div>
-      <div class="tool reveal"><code>work_report</code><p>Qué se ha hecho en los últimos días en todos los proyectos: sesiones anotadas y commits sin anotar.</p><div class="opts"><span>dias</span></div></div>
+      <div class="tool reveal"><code>work_report</code><p>Resume sesiones y commits. La vista de tareas incluye bloqueos activos y PR fusionados en caché.</p><div class="opts"><span>dias</span><span>tareas</span></div></div>
       <div class="tool reveal"><code>clone_project</code><p>Clona un repo de tu cuenta de GitHub que no tengas en este equipo y lo añade al hub.</p></div>
     </div>
   </div>
@@ -297,20 +391,20 @@
       <p>Cada proyecto llega con sus avisos, ordenados por urgencia, y cada aviso con la instrucción exacta para la IA. Los reciben igual todos los clientes, el hook de Claude Code y el dashboard.</p>
     </div>
     <div class="table-wrap reveal">
-      <table>
-        <thead><tr><th>Aviso</th><th>Nivel</th><th>Cuándo salta</th></tr></thead>
-        <tbody>
-          <tr><td><code>commits_por_bajar</code> · <code>ramas_divergidas</code></td><td><span class="lvl lvl-alto">alto</span></td><td>Hay trabajo en el remoto que no está aquí. Propone <code>git pull</code> antes de nada.</td></tr>
-          <tr><td><code>sin_subir_en_otro_equipo</code></td><td><span class="lvl lvl-alto">alto</span></td><td>En tu otro equipo quedaron commits sin subir o cambios sin commit.</td></tr>
-          <tr><td><code>relevo_pendiente</code></td><td><span class="lvl lvl-alto">alto</span></td><td>Un chat anterior dejó trabajo a medias.</td></tr>
-          <tr><td><code>ficha_desactualizada</code></td><td><span class="lvl lvl-medio">medio</span></td><td>Hay commits posteriores a la última vez que se anotó <code>STATUS.md</code>.</td></tr>
-          <tr><td><code>cambios_sin_commit</code> · <code>commits_sin_subir</code></td><td><span class="lvl lvl-medio">medio</span></td><td>Hay trabajo que tu otro equipo no verá.</td></tr>
-          <tr><td><code>sin_status</code> · <code>sin_contexto</code></td><td><span class="lvl lvl-medio">medio</span></td><td>Falta una ficha. La IA se ofrece a crearla analizando el código.</td></tr>
-          <tr><td><code>no_editar</code> · <code>regla</code></td><td><span class="lvl lvl-info">info</span></td><td>Rutas generadas que no se tocan a mano y reglas propias del proyecto.</td></tr>
-          <tr><td><code>fuente_de_otro</code> · <code>tiene_fuentes</code></td><td><span class="lvl lvl-info">info</span></td><td>Relaciones entre repos: dónde se hace cada cambio.</td></tr>
-          <tr><td><code>rama_con_otro_nombre</code> · <code>rama_secundaria</code></td><td><span class="lvl lvl-info">info</span></td><td>La rama local no es la habitual.</td></tr>
-          <tr><td><code>contexto_largo</code> · <code>calidad_ficha</code></td><td><span class="lvl lvl-info">info</span></td><td>El <code>CLAUDE.md</code> o la ficha cuestan demasiados tokens o están incompletos.</td></tr>
-          <tr><td><code>hub_desactualizado</code> · <code>hub_sin_instalar</code></td><td><span class="lvl lvl-alto">alto</span></td><td>El propio hub está desfasado: el servidor en marcha es más viejo que su código.</td></tr>
+      <table aria-label="Avisos del proyecto" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Aviso</th><th scope="col" role="columnheader">Nivel</th><th scope="col" role="columnheader">Cuándo salta</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell" data-label="Aviso"><span><code>commits_por_bajar</code> · <code>ramas_divergidas</code></span></td><td role="cell" data-label="Nivel"><span><span class="lvl lvl-alto">alto</span></span></td><td role="cell" data-label="Cuándo salta"><span>Hay trabajo en el remoto que no está aquí. Propone <code>git pull</code> antes de nada.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Aviso"><span><code>sin_subir_en_otro_equipo</code></span></td><td role="cell" data-label="Nivel"><span><span class="lvl lvl-alto">alto</span></span></td><td role="cell" data-label="Cuándo salta"><span>En tu otro equipo quedaron commits sin subir o cambios sin commit.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Aviso"><span><code>relevo_pendiente</code></span></td><td role="cell" data-label="Nivel"><span><span class="lvl lvl-alto">alto</span></span></td><td role="cell" data-label="Cuándo salta"><span>Un chat anterior dejó trabajo a medias.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Aviso"><span><code>ficha_desactualizada</code></span></td><td role="cell" data-label="Nivel"><span><span class="lvl lvl-medio">medio</span></span></td><td role="cell" data-label="Cuándo salta"><span>Hay commits posteriores a la última vez que se anotó <code>STATUS.md</code>.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Aviso"><span><code>cambios_sin_commit</code> · <code>commits_sin_subir</code></span></td><td role="cell" data-label="Nivel"><span><span class="lvl lvl-medio">medio</span></span></td><td role="cell" data-label="Cuándo salta"><span>Hay trabajo que tu otro equipo no verá.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Aviso"><span><code>sin_status</code> · <code>sin_contexto</code></span></td><td role="cell" data-label="Nivel"><span><span class="lvl lvl-medio">medio</span></span></td><td role="cell" data-label="Cuándo salta"><span>Falta una ficha. La IA se ofrece a crearla analizando el código.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Aviso"><span><code>no_editar</code> · <code>regla</code></span></td><td role="cell" data-label="Nivel"><span><span class="lvl lvl-info">info</span></span></td><td role="cell" data-label="Cuándo salta"><span>Rutas generadas que no se tocan a mano y reglas propias del proyecto.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Aviso"><span><code>fuente_de_otro</code> · <code>tiene_fuentes</code></span></td><td role="cell" data-label="Nivel"><span><span class="lvl lvl-info">info</span></span></td><td role="cell" data-label="Cuándo salta"><span>Relaciones entre repos: dónde se hace cada cambio.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Aviso"><span><code>rama_con_otro_nombre</code> · <code>rama_secundaria</code></span></td><td role="cell" data-label="Nivel"><span><span class="lvl lvl-info">info</span></span></td><td role="cell" data-label="Cuándo salta"><span>La rama local no es la habitual.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Aviso"><span><code>contexto_largo</code> · <code>calidad_ficha</code></span></td><td role="cell" data-label="Nivel"><span><span class="lvl lvl-info">info</span></span></td><td role="cell" data-label="Cuándo salta"><span>El <code>CLAUDE.md</code> o la ficha cuestan demasiados tokens o están incompletos.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Aviso"><span><code>hub_desactualizado</code> · <code>hub_sin_instalar</code></span></td><td role="cell" data-label="Nivel"><span><span class="lvl lvl-alto">alto</span></span></td><td role="cell" data-label="Cuándo salta"><span>El propio hub está desfasado: el servidor en marcha es más viejo que su código.</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -419,14 +513,15 @@
       <p>Clase y casa, sobremesa y portátil: al retomar en un equipo, la IA avisa si en el otro quedó trabajo sin subir. Si ya se subió, el aviso desaparece solo.</p>
     </div>
     <div class="table-wrap reveal">
-      <table>
-        <thead><tr><th>Qué</th><th>Dónde vive</th><th>Cómo viaja</th></tr></thead>
-        <tbody>
-          <tr><td>Código y fichas de cada proyecto</td><td>En su repo</td><td>Push al cerrar, pull al retomar. La IA lo propone.</td></tr>
-          <tr><td>Trabajo a medias (relevo)</td><td><code>.projecthub/relevo.md</code> en el repo</td><td>Con un commit y push al dejarlo.</td></tr>
-          <tr><td>Prioridades, descripciones y reglas</td><td><code>~/.projecthub/config.json</code></td><td><code>projecthub sync</code></td></tr>
-          <tr><td>Qué quedó sin subir en cada equipo</td><td><code>~/.projecthub/equipos/</code></td><td><code>projecthub sync</code></td></tr>
-          <tr><td>Carpetas y token de GitHub</td><td><code>~/.projecthub/local.json</code></td><td>No sale de tu equipo.</td></tr>
+      <table aria-label="Datos entre equipos" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Qué</th><th scope="col" role="columnheader">Dónde vive</th><th scope="col" role="columnheader">Cómo viaja</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell" data-label="Qué"><span>Código y fichas de cada proyecto</span></td><td role="cell" data-label="Dónde vive"><span>En su repo</span></td><td role="cell" data-label="Cómo viaja"><span>Push al cerrar, pull al retomar. La IA lo propone.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Qué"><span>Trabajo a medias (relevo)</span></td><td role="cell" data-label="Dónde vive"><span><code>.projecthub/relevo.md</code> en el repo</span></td><td role="cell" data-label="Cómo viaja"><span>Con un commit y push al dejarlo.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Qué"><span>Tareas y dependencias</span></td><td role="cell" data-label="Dónde vive"><span><code>.projecthub/tareas.json</code> en el repo</span></td><td role="cell" data-label="Cómo viaja"><span>Viajan con el commit que actualiza las tareas.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Qué"><span>Prioridades, descripciones y reglas</span></td><td role="cell" data-label="Dónde vive"><span><code>~/.projecthub/config.json</code></span></td><td role="cell" data-label="Cómo viaja"><span><code>projecthub sync</code></span></td></tr>
+          <tr role="row"><td role="cell" data-label="Qué"><span>Qué quedó sin subir en cada equipo</span></td><td role="cell" data-label="Dónde vive"><span><code>~/.projecthub/equipos/</code></span></td><td role="cell" data-label="Cómo viaja"><span><code>projecthub sync</code></span></td></tr>
+          <tr role="row"><td role="cell" data-label="Qué"><span>Carpetas y token de GitHub</span></td><td role="cell" data-label="Dónde vive"><span><code>~/.projecthub/local.json</code></span></td><td role="cell" data-label="Cómo viaja"><span>No sale de tu equipo.</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -461,6 +556,7 @@ projecthub sync --remote <span class="s">&lt;url del repo&gt;</span></pre>
       <span class="kicker">Instalación</span>
       <h2>En marcha en dos minutos.</h2>
       <p>Necesitas <b>Git</b> y <b>Node.js 20</b> o superior. El paquete se llama <code>projecthub-selu</code>; el comando, <code>projecthub</code>.</p>
+      <p>Para probar las funciones de tareas de los ejemplos, <a class="detail-link" href="#desde-el-codigo">instala la versión de GitHub</a>.</p>
     </div>
     <div class="steps">
       <div class="istep reveal"><div><h3>Instala el paquete</h3><p>Desde npm, una vez por equipo.</p>
@@ -469,7 +565,22 @@ projecthub sync --remote <span class="s">&lt;url del repo&gt;</span></pre>
         <div class="code"><button class="copy" data-copy="projecthub instalar">Copiar</button><pre>projecthub instalar</pre></div></div></div>
       <div class="istep reveal"><div><h3>Reinicia tu IA y pregúntale</h3><p>Abre una conversación nueva y di «¿qué proyectos tengo?». Para ver el dashboard, <code>projecthub dashboard</code>.</p></div></div>
     </div>
+    <div class="section-addition reveal" id="desde-el-codigo">
+      <div class="sec-head subhead">
+        <h3>Instalar desde GitHub</h3>
+        <p>La rama <code>main</code> incluye el contexto por tarea, las dependencias entre repos y el seguimiento de GitHub. Para probar esas funciones, instala desde el código y reinicia el cliente de IA.</p>
+      </div>
+      <div class="code">
+        <button type="button" class="copy" data-copy="git clone https://github.com/Serwii01/ProjectHub.git&#10;cd ProjectHub&#10;npm ci&#10;npm run instalar">Copiar</button>
+        <pre>git clone https://github.com/Serwii01/ProjectHub.git
+cd ProjectHub
+npm ci
+npm run instalar</pre>
+      </div>
+    </div>
     <div class="faq" style="margin-top:40px">
+      <details class="reveal"><summary>¿Puede cambiar una incidencia o un PR en GitHub?</summary><p>La consulta de incidencias y PR es de lectura. El estado de la tarea se guarda en el repo local y se actualiza al indicárselo a ProjectHub.</p></details>
+      <details class="reveal"><summary>¿Puedo usarlo sin conexión?</summary><p>Sí. Pide la consulta local para leer fichas, buscar referencias o revisar tareas. El asistente puede pasar <code>actualizar: false</code> a <code>list_projects</code> o <code>get_project_context</code>. Para los PR vinculados puede pedir <code>github: "cache"</code> y ver la última consulta guardada.</p></details>
       <details class="reveal"><summary>¿Cómo actualizo?</summary><p><code>npm install -g projecthub-selu</code> y otra vez <code>projecthub instalar</code>. Si el servidor en marcha se queda viejo, el propio hub te lo avisa.</p></details>
       <details class="reveal"><summary>En PowerShell me dice que la ejecución de scripts está deshabilitada</summary><p>Usa <code>npm.cmd</code> y <code>projecthub.cmd</code>, o permite los scripts locales solo para tu usuario con <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>. En cmd o Git Bash no pasa.</p></details>
       <details class="reveal"><summary>¿Puedo instalarlo desde el código para modificarlo?</summary><p>Sí: <code>git clone https://github.com/Serwii01/ProjectHub.git</code>, <code>npm ci</code>, <code>npm run instalar</code> y, si quieres el comando en la terminal, <code>npm link</code>.</p></details>
@@ -499,11 +610,11 @@ projecthub sync --remote <span class="s">&lt;url del repo&gt;</span></pre>
 <footer>
   <div class="wrap">
     <span>ProjectHub · código abierto con licencia MIT</span>
-    <nav>
+    <nav aria-label="Enlaces del pie de página">
       <a href="https://github.com/Serwii01/ProjectHub" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.npmjs.com/package/projecthub-selu" target="_blank" rel="noopener">npm</a>
       <a href="https://github.com/Serwii01/ProjectHub/blob/main/README.en.md" target="_blank" rel="noopener">English</a>
-      <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Qué es MCP</a>
+      <a href="#mcp">Qué es MCP</a>
     </nav>
   </div>
 </footer>

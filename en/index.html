@@ -25,9 +25,9 @@
       <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M9 25V7h8.5a6 6 0 0 1 0 12H13" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       ProjectHub
     </a>
-    <nav class="nav-links" id="navLinks">
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
       <a href="#how-it-works">How it works</a>
-      <a href="#daily-use">Daily use</a>
+      <a href="#daily-use">Use cases</a>
       <a href="#tokens">Token savings</a>
       <a href="#tools">Tools</a>
       <a href="#cli">Commands</a>
@@ -135,6 +135,7 @@
         <span class="num">02</span>
         <h3>An MCP server</h3>
         <p>Gives the AI access to any project by name (a prefix is enough) and tells it what to do in each situation: every warning comes with the exact instruction. Works the same in any client that speaks MCP.</p>
+        <p><a class="detail-link" href="#mcp">Learn how MCP works</a></p>
       </div>
       <div class="card reveal">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
@@ -142,6 +143,19 @@
         <h3>A local dashboard</h3>
         <p>All your projects at a glance: priority, stack, git status and next step. Open any of them in VS Code or the terminal, tick off steps and sync your computers with one button.</p>
       </div>
+    </div>
+
+    <div class="section-addition reveal" id="mcp">
+      <div class="sec-head subhead">
+        <h3>What is MCP?</h3>
+        <p><strong>MCP</strong> stands for <em>Model Context Protocol</em>. It is an open standard that lets an AI application discover tools and ask them for specific information or actions.</p>
+      </div>
+      <ol class="mcp-route">
+        <li><b>AI client</b><p>Receives your question in Codex, Claude Code, Cursor or another compatible client.</p></li>
+        <li><b>MCP server</b><p>ProjectHub receives a call with the project or task name.</p></li>
+        <li><b>Your repositories</b><p>ProjectHub reads status files and Git state, and returns a summary to the client.</p></li>
+      </ol>
+      <p class="addition-note">For example, “Resume the client registration task” can become a call to <code>get_project_context</code>. ProjectHub runs on your computer. The client receives the result and may include it in the context it sends to your model provider if you use a remote model. <a class="detail-link" href="https://modelcontextprotocol.io/docs/getting-started/intro">Protocol documentation</a>.</p>
     </div>
   </div>
 </section>
@@ -186,6 +200,64 @@
         <p>Logged sessions and unlogged commits across all your projects, day by day. Perfect for a report or a meeting.</p>
       </div>
     </div>
+
+    <div class="section-addition reveal" id="examples">
+      <div class="sec-head subhead">
+        <h3>Examples to try in your chat</h3>
+        <p>The responses are illustrative. Use the names of your own projects and the assistant will choose a tool based on what you ask.</p>
+      </div>
+      <div class="grid g2">
+        <article class="card example">
+          <h4>Resume a coding task</h4>
+          <div class="example-prompt">
+            <div class="example-meta"><b>Your message</b><button type="button" class="copy" data-copy="Resume the ProjectHub client registration change. Show me the implementation, the test and how to validate it." aria-label="Copy message">Copy</button></div>
+            <p>Resume the ProjectHub client registration change. Show me the implementation, the test and how to validate it.</p>
+          </div>
+          <div class="example-response">
+            <b>Example response</b>
+            <p>Start in <code>instalar.mjs</code>. The registration test is in <code>test/multi.test.mjs</code>. Also check where the landing page explains <code>--clientes</code>. Available validation command: <code>npm test</code>.</p>
+          </div>
+          <samp>get_project_context</samp>
+        </article>
+        <article class="card example">
+          <h4>Find code, tests and documentation</h4>
+          <div class="example-prompt">
+            <div class="example-meta"><b>Your message</b><button type="button" class="copy" data-copy="Find where --clientes is used in ProjectHub and the landing page. Give me the most useful references." aria-label="Copy message">Copy</button></div>
+            <p>Find where --clientes is used in ProjectHub and the landing page. Give me the most useful references.</p>
+          </div>
+          <div class="example-response">
+            <b>Example response</b>
+            <p>The installer declares the flag in <code>instalar.mjs</code>. The guide is in <code>README.en.md</code>, and the site example is in <code>landingProjectHub/en/index.html</code>. Each match includes a file and line number.</p>
+          </div>
+          <samp>search · en: todo</samp>
+        </article>
+        <article class="card example">
+          <h4>See which work is ready</h4>
+          <div class="example-prompt">
+            <div class="example-meta"><b>Your message</b><button type="button" class="copy" data-copy="Show me which tasks I can start and what is blocking the guide update." aria-label="Copy message">Copy</button></div>
+            <p>Show me which tasks I can start and what is blocking the guide update.</p>
+          </div>
+          <div class="example-response">
+            <b>Example response</b>
+            <p><code>landingProjectHub/guia</code> is waiting on <code>ProjectHub/registro-mcp</code>. The guide becomes available when the registration task is marked done.</p>
+          </div>
+          <samp>list_projects · tareas: true</samp>
+        </article>
+        <article class="card example">
+          <h4>Review a PR and leave a handoff</h4>
+          <div class="example-prompt">
+            <div class="example-meta"><b>Your message</b><button type="button" class="copy" data-copy="Check the PR linked to registro-mcp and leave a handoff with what still needs doing." aria-label="Copy message">Copy</button></div>
+            <p>Check the PR linked to registro-mcp and leave a handoff with what still needs doing.</p>
+          </div>
+          <div class="example-response">
+            <b>Example response</b>
+            <p>The PR is waiting for review and its CI check is pending. The handoff records the next step: review the result and, before closing, record what was verified.</p>
+          </div>
+          <samp>get_project_context · save_handoff</samp>
+        </article>
+      </div>
+      <p class="addition-note">Task management, combined search and PR tracking are available when you <a href="#from-source">install from GitHub source</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -201,27 +273,49 @@
       <div class="stat reveal">
         <div class="label">Overview of all projects</div>
         <div class="vals"><span class="before">13,500</span><span class="after">1,300</span><span class="unit">tokens</span></div>
-        <div class="bar"><span data-w="10"></span></div>
+        <div class="bar"><span style="--bar-width:10%"></span></div>
         <div class="save">−90%</div>
       </div>
       <div class="stat reveal">
         <div class="label">Resuming a project (average)</div>
         <div class="vals"><span class="before">2,100</span><span class="after">310</span><span class="unit">tokens</span></div>
-        <div class="bar"><span data-w="15"></span></div>
+        <div class="bar"><span style="--bar-width:15%"></span></div>
         <div class="save">−85%</div>
       </div>
       <div class="stat reveal">
         <div class="label">Tool definitions</div>
         <div class="vals"><span class="before">3,500</span><span class="after">1,600</span><span class="unit">tokens</span></div>
-        <div class="bar"><span data-w="46"></span></div>
+        <div class="bar"><span style="--bar-width:46%"></span></div>
         <div class="save">−54%</div>
       </div>
       <div class="stat reveal">
         <div class="label">Server instructions</div>
         <div class="vals"><span class="before">400</span><span class="after">170</span><span class="unit">tokens</span></div>
-        <div class="bar"><span data-w="43"></span></div>
+        <div class="bar"><span style="--bar-width:43%"></span></div>
         <div class="save">−57%</div>
       </div>
+    </div>
+    <p class="addition-note reveal">Historical measurements on the author's own projects. They compare earlier improvements to brief context.</p>
+    <div class="section-addition reveal">
+      <div class="sec-head subhead">
+        <h3>Fewer calls to get the same work done</h3>
+        <p>We measured two local workflows using a real change to the ProjectHub installer. The first call retrieved the code, test, documentation and validation command.</p>
+      </div>
+      <div class="grid g2">
+        <article class="stat benchmark">
+          <h4>Resume the installer change</h4>
+          <p class="vals"><span class="before">3,008</span><span class="after">1,963</span><span class="unit">estimated tokens</span></p>
+          <p class="save">−35 %</p>
+          <dl><div><dt>Calls</dt><dd>4 → 1</dd></div><div><dt>Median with warm cache</dt><dd>225 → 75 ms</dd></div></dl>
+        </article>
+        <article class="stat benchmark">
+          <h4>Find code and tests</h4>
+          <p class="vals"><span class="before">2,207</span><span class="after">1,979</span><span class="unit">estimated tokens</span></p>
+          <p class="save">−10 %</p>
+          <dl><div><dt>Calls</dt><dd>2 → 1</dd></div><div><dt>Median with warm cache</dt><dd>86 → 17 ms</dd></div></dl>
+        </article>
+      </div>
+      <p class="addition-note">We counted MCP definitions and the content of all calls and responses, estimating one token per four characters. We measured latency on the same machine with a warm cache. Actual cost depends on the model and each session’s context.</p>
     </div>
     <div class="points reveal">
       <div><b>Brief, plain-text context</b><span>Warnings, what to do now, status, three steps and the last session, with nothing repeated and none of JSON's weight.</span></div>
@@ -275,14 +369,14 @@
       <p>Each one takes options instead of spawning new tools: fewer definitions to load into every conversation. It also ships four <em>prompts</em> (<code>proyectos</code>, <code>retomar</code>, <code>cerrar</code>, <code>relevo</code>) with the full procedure.</p>
     </div>
     <div class="tools">
-      <div class="tool reveal"><code>list_projects</code><p>Overview as a table: git status, next step, today's relevant warnings, a recommended project and uncloned GitHub repos.</p></div>
-      <div class="tool reveal"><code>get_project_context</code><p>Everything needed to resume, in plain text: warnings (the first one rules), what to do now, handoff, status, steps and last session.</p><div class="opts"><span>detalle: breve | git | completo</span><span>contexto</span><span>diff</span></div></div>
-      <div class="tool reveal"><code>update_status</code><p>Saves progress to <code>STATUS.md</code>: session, finished and new steps, status, decisions and issues. Also priority and description.</p></div>
-      <div class="tool reveal"><code>save_handoff</code><p>Leaves a handoff with unfinished work for another chat or computer: what was going on, what's next and which files are uncommitted.</p></div>
+      <div class="tool reveal"><code>list_projects</code><p>Project overview, warnings and uncloned repos. Shows ready tasks, work awaiting review and blockers across projects.</p><div class="opts"><span>tareas</span><span>actualizar</span></div></div>
+      <div class="tool reveal"><code>get_project_context</code><p>Resume a project or specific task with the next step, blockers and up to three candidate references. Look up GitHub data or use the cache.</p><div class="opts"><span>tarea</span><span>actualizar</span><span>github</span><span>detalle: breve | git | completo</span><span>contexto</span><span>diff</span></div></div>
+      <div class="tool reveal"><code>update_status</code><p>Save progress to <code>STATUS.md</code>, update tasks, priority and description, and record test outcomes reported by the client.</p><div class="opts"><span>tarea</span><span>pruebas</span></div></div>
+      <div class="tool reveal"><code>save_handoff</code><p>Leave a handoff for another chat or computer with the task, stopping point, next step and test outcomes.</p><div class="opts"><span>tarea</span><span>pruebas</span></div></div>
       <div class="tool reveal"><code>get_project_map</code><p>The project's structure in a few lines: folders, scripts and main files with their description.</p><div class="opts"><span>path</span></div></div>
-      <div class="tool reveal"><code>search</code><p>Searches what's written down (decisions, issues, sessions, old ones too) or the code of one or all of your projects.</p><div class="opts"><span>en: notas | codigo</span><span>regex</span></div></div>
+      <div class="tool reveal"><code>search</code><p>Search notes, code, tests, documentation and commits. Narrow by repo, path or source type to open precise references.</p><div class="opts"><span>en: notas | codigo | todo</span><span>ruta</span><span>tipo</span></div></div>
       <div class="tool reveal"><code>read_project_file</code><p>Reads a file from any project: whole, by line range or, in Markdown, a single section. Blocks <code>.env</code> and keys.</p><div class="opts"><span>desde / hasta</span><span>seccion</span></div></div>
-      <div class="tool reveal"><code>work_report</code><p>What was done over the last few days across all projects: logged sessions and unlogged commits.</p><div class="opts"><span>dias</span></div></div>
+      <div class="tool reveal"><code>work_report</code><p>Summarize sessions and commits. The task view includes active blockers and merged PRs in the cache.</p><div class="opts"><span>dias</span><span>tareas</span></div></div>
       <div class="tool reveal"><code>clone_project</code><p>Clones a repo from your GitHub account that isn't on this computer and adds it to the hub.</p></div>
     </div>
   </div>
@@ -297,20 +391,20 @@
       <p>Each project comes with its warnings, sorted by urgency, and each warning with the exact instruction for the AI. Every client, the Claude Code hook and the dashboard receive the same ones.</p>
     </div>
     <div class="table-wrap reveal">
-      <table>
-        <thead><tr><th>Warning</th><th>Level</th><th>When it fires</th></tr></thead>
-        <tbody>
-          <tr><td><code>commits_por_bajar</code> · <code>ramas_divergidas</code></td><td><span class="lvl lvl-alto">high</span></td><td>There's work on the remote that isn't here. Suggests <code>git pull</code> before anything else.</td></tr>
-          <tr><td><code>sin_subir_en_otro_equipo</code></td><td><span class="lvl lvl-alto">high</span></td><td>Your other computer has unpushed commits or uncommitted changes.</td></tr>
-          <tr><td><code>relevo_pendiente</code></td><td><span class="lvl lvl-alto">high</span></td><td>A previous chat left unfinished work.</td></tr>
-          <tr><td><code>ficha_desactualizada</code></td><td><span class="lvl lvl-medio">medium</span></td><td>There are commits after the last time <code>STATUS.md</code> was updated.</td></tr>
-          <tr><td><code>cambios_sin_commit</code> · <code>commits_sin_subir</code></td><td><span class="lvl lvl-medio">medium</span></td><td>There's work your other computer won't see.</td></tr>
-          <tr><td><code>sin_status</code> · <code>sin_contexto</code></td><td><span class="lvl lvl-medio">medium</span></td><td>A status or context file is missing. The AI offers to create it from the code.</td></tr>
-          <tr><td><code>no_editar</code> · <code>regla</code></td><td><span class="lvl lvl-info">info</span></td><td>Generated paths that must not be edited by hand, and the project's own rules.</td></tr>
-          <tr><td><code>fuente_de_otro</code> · <code>tiene_fuentes</code></td><td><span class="lvl lvl-info">info</span></td><td>Relationships between repos: where each change belongs.</td></tr>
-          <tr><td><code>rama_con_otro_nombre</code> · <code>rama_secundaria</code></td><td><span class="lvl lvl-info">info</span></td><td>The local branch isn't the usual one.</td></tr>
-          <tr><td><code>contexto_largo</code> · <code>calidad_ficha</code></td><td><span class="lvl lvl-info">info</span></td><td>The <code>CLAUDE.md</code> or the status file costs too many tokens or is incomplete.</td></tr>
-          <tr><td><code>hub_desactualizado</code> · <code>hub_sin_instalar</code></td><td><span class="lvl lvl-alto">high</span></td><td>The hub itself is out of date: the running server is older than its code.</td></tr>
+      <table aria-label="Project warnings" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Warning</th><th scope="col" role="columnheader">Level</th><th scope="col" role="columnheader">When it fires</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell" data-label="Warning"><span><code>commits_por_bajar</code> · <code>ramas_divergidas</code></span></td><td role="cell" data-label="Level"><span><span class="lvl lvl-alto">high</span></span></td><td role="cell" data-label="When it fires"><span>There's work on the remote that isn't here. Suggests <code>git pull</code> before anything else.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Warning"><span><code>sin_subir_en_otro_equipo</code></span></td><td role="cell" data-label="Level"><span><span class="lvl lvl-alto">high</span></span></td><td role="cell" data-label="When it fires"><span>Your other computer has unpushed commits or uncommitted changes.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Warning"><span><code>relevo_pendiente</code></span></td><td role="cell" data-label="Level"><span><span class="lvl lvl-alto">high</span></span></td><td role="cell" data-label="When it fires"><span>A previous chat left unfinished work.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Warning"><span><code>ficha_desactualizada</code></span></td><td role="cell" data-label="Level"><span><span class="lvl lvl-medio">medium</span></span></td><td role="cell" data-label="When it fires"><span>There are commits after the last time <code>STATUS.md</code> was updated.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Warning"><span><code>cambios_sin_commit</code> · <code>commits_sin_subir</code></span></td><td role="cell" data-label="Level"><span><span class="lvl lvl-medio">medium</span></span></td><td role="cell" data-label="When it fires"><span>There's work your other computer won't see.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Warning"><span><code>sin_status</code> · <code>sin_contexto</code></span></td><td role="cell" data-label="Level"><span><span class="lvl lvl-medio">medium</span></span></td><td role="cell" data-label="When it fires"><span>A status or context file is missing. The AI offers to create it from the code.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Warning"><span><code>no_editar</code> · <code>regla</code></span></td><td role="cell" data-label="Level"><span><span class="lvl lvl-info">info</span></span></td><td role="cell" data-label="When it fires"><span>Generated paths that must not be edited by hand, and the project's own rules.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Warning"><span><code>fuente_de_otro</code> · <code>tiene_fuentes</code></span></td><td role="cell" data-label="Level"><span><span class="lvl lvl-info">info</span></span></td><td role="cell" data-label="When it fires"><span>Relationships between repos: where each change belongs.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Warning"><span><code>rama_con_otro_nombre</code> · <code>rama_secundaria</code></span></td><td role="cell" data-label="Level"><span><span class="lvl lvl-info">info</span></span></td><td role="cell" data-label="When it fires"><span>The local branch isn't the usual one.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Warning"><span><code>contexto_largo</code> · <code>calidad_ficha</code></span></td><td role="cell" data-label="Level"><span><span class="lvl lvl-info">info</span></span></td><td role="cell" data-label="When it fires"><span>The <code>CLAUDE.md</code> or the status file costs too many tokens or is incomplete.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Warning"><span><code>hub_desactualizado</code> · <code>hub_sin_instalar</code></span></td><td role="cell" data-label="Level"><span><span class="lvl lvl-alto">high</span></span></td><td role="cell" data-label="When it fires"><span>The hub itself is out of date: the running server is older than its code.</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -419,14 +513,15 @@
       <p>Office and home, desktop and laptop: when you resume on one computer, the AI warns you if the other one has unpushed work. Once it's pushed, the warning disappears on its own.</p>
     </div>
     <div class="table-wrap reveal">
-      <table>
-        <thead><tr><th>What</th><th>Where it lives</th><th>How it travels</th></tr></thead>
-        <tbody>
-          <tr><td>Each project's code and status files</td><td>In its repo</td><td>Push when closing, pull when resuming. The AI offers it.</td></tr>
-          <tr><td>Unfinished work (handoff)</td><td><code>.projecthub/relevo.md</code> in the repo</td><td>With a commit and push when you leave it.</td></tr>
-          <tr><td>Priorities, descriptions and rules</td><td><code>~/.projecthub/config.json</code></td><td><code>projecthub sync</code></td></tr>
-          <tr><td>What's left unpushed on each computer</td><td><code>~/.projecthub/equipos/</code></td><td><code>projecthub sync</code></td></tr>
-          <tr><td>Folders and GitHub token</td><td><code>~/.projecthub/local.json</code></td><td>Never leaves your computer.</td></tr>
+      <table aria-label="Data across computers" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Where it lives</th><th scope="col" role="columnheader">How it travels</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell" data-label="What"><span>Each project's code and status files</span></td><td role="cell" data-label="Where it lives"><span>In its repo</span></td><td role="cell" data-label="How it travels"><span>Push when closing, pull when resuming. The AI offers it.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="What"><span>Unfinished work (handoff)</span></td><td role="cell" data-label="Where it lives"><span><code>.projecthub/relevo.md</code> in the repo</span></td><td role="cell" data-label="How it travels"><span>With a commit and push when you leave it.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="What"><span>Tasks and dependencies</span></td><td role="cell" data-label="Where it lives"><span><code>.projecthub/tareas.json</code> in the repo</span></td><td role="cell" data-label="How it travels"><span>They travel with the commit that updates the tasks.</span></td></tr>
+          <tr role="row"><td role="cell" data-label="What"><span>Priorities, descriptions and rules</span></td><td role="cell" data-label="Where it lives"><span><code>~/.projecthub/config.json</code></span></td><td role="cell" data-label="How it travels"><span><code>projecthub sync</code></span></td></tr>
+          <tr role="row"><td role="cell" data-label="What"><span>What's left unpushed on each computer</span></td><td role="cell" data-label="Where it lives"><span><code>~/.projecthub/equipos/</code></span></td><td role="cell" data-label="How it travels"><span><code>projecthub sync</code></span></td></tr>
+          <tr role="row"><td role="cell" data-label="What"><span>Folders and GitHub token</span></td><td role="cell" data-label="Where it lives"><span><code>~/.projecthub/local.json</code></span></td><td role="cell" data-label="How it travels"><span>Never leaves your computer.</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -461,6 +556,7 @@ projecthub sync --remote <span class="s">&lt;repo url&gt;</span></pre>
       <span class="kicker">Install</span>
       <h2>Up and running in two minutes.</h2>
       <p>You need <b>Git</b> and <b>Node.js 20</b> or later. The package is called <code>projecthub-selu</code>; the command, <code>projecthub</code>.</p>
+      <p>To try the task features in the examples, <a class="detail-link" href="#from-source">install the GitHub version</a>.</p>
     </div>
     <div class="steps">
       <div class="istep reveal"><div><h3>Install the package</h3><p>From npm, once per computer.</p>
@@ -469,7 +565,22 @@ projecthub sync --remote <span class="s">&lt;repo url&gt;</span></pre>
         <div class="code"><button class="copy" data-copy="projecthub instalar --idioma en">Copy</button><pre>projecthub instalar --idioma en</pre></div></div></div>
       <div class="istep reveal"><div><h3>Restart your AI and ask</h3><p>Open a new conversation and say “what projects do I have?”. To see the dashboard, <code>projecthub dashboard</code>.</p></div></div>
     </div>
+    <div class="section-addition reveal" id="from-source">
+      <div class="sec-head subhead">
+        <h3>Install from GitHub</h3>
+        <p>The <code>main</code> branch includes task context, dependencies across repos and GitHub tracking. To try those features, install from source and restart your AI client.</p>
+      </div>
+      <div class="code">
+        <button type="button" class="copy" data-copy="git clone https://github.com/Serwii01/ProjectHub.git&#10;cd ProjectHub&#10;npm ci&#10;npm run instalar -- --idioma en">Copy</button>
+        <pre>git clone https://github.com/Serwii01/ProjectHub.git
+cd ProjectHub
+npm ci
+npm run instalar -- --idioma en</pre>
+      </div>
+    </div>
     <div class="faq" style="margin-top:40px">
+      <details class="reveal"><summary>Can it edit a GitHub issue or PR?</summary><p>The issue and PR lookup is read-only. Task state lives in your local repo and changes when you tell ProjectHub to update it.</p></details>
+      <details class="reveal"><summary>Can I use it offline?</summary><p>Yes. Ask for a local-only lookup to read status files, search for references or review tasks. The assistant can pass <code>actualizar: false</code> to <code>list_projects</code> or <code>get_project_context</code>. For linked PRs, it can use <code>github: "cache"</code> to see the last recorded result.</p></details>
       <details class="reveal"><summary>How do I update?</summary><p><code>npm install -g projecthub-selu</code> and then <code>projecthub instalar</code> again. If the running server falls behind, the hub itself tells you.</p></details>
       <details class="reveal"><summary>Does it work in English?</summary><p>The status files can be in English (each one keeps its language) and the AI answers in yours. The CLI output, the dashboard and the instructions the server gives the AI are in Spanish for now; the AI reads them and replies in your language.</p></details>
       <details class="reveal"><summary>PowerShell says running scripts is disabled</summary><p>Use <code>npm.cmd</code> and <code>projecthub.cmd</code>, or allow local scripts for your user only with <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>. It doesn't happen in cmd or Git Bash.</p></details>
@@ -499,11 +610,11 @@ projecthub sync --remote <span class="s">&lt;repo url&gt;</span></pre>
 <footer>
   <div class="wrap">
     <span>ProjectHub · open source under the MIT license</span>
-    <nav>
+    <nav aria-label="Footer links">
       <a href="https://github.com/Serwii01/ProjectHub" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.npmjs.com/package/projecthub-selu" target="_blank" rel="noopener">npm</a>
       <a href="../" hreflang="es">Español</a>
-      <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">What is MCP</a>
+      <a href="#mcp">What is MCP</a>
     </nav>
   </div>
 </footer>
