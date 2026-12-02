@@ -1,0 +1,93 @@
+<!--{"title":"Dashboard · ProjectHub","description":"El dashboard local de ProjectHub: todos tus proyectos de un vistazo, tareas, consumo de tokens, informe de trabajo e instalación, en tu equipo y sin enviar nada."}-->
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{href:home}}">ProjectHub</a> / Dashboard</div>
+    <h1>Todos tus proyectos, de un vistazo.</h1>
+    <p class="lead">Lo que tu IA sabe de tus proyectos, también para ti: qué toca en cada uno, qué está sin subir, qué tareas esperan y cuánto contexto gasta el hub. Es una web que se ejecuta en tu equipo y no envía nada a ningún sitio.</p>
+    <div class="code" style="max-width:420px;margin-top:22px"><button class="copy" data-copy="projecthub dashboard">Copiar</button><pre>projecthub dashboard</pre></div>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <figure class="reveal" style="margin:0">
+      <div class="dash" role="img" aria-label="Maqueta del dashboard con tres proyectos de ejemplo">
+        <div class="dash-bar">
+          <span class="logo-mark"><svg width="12" height="12" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 25V7h8.5a6 6 0 0 1 0 12H13" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <b>ProjectHub</b>
+          <span class="dash-tabs"><span class="on">Proyectos</span><span>Tareas</span><span>Actividad</span><span>Instalación</span></span>
+          <span class="dash-search">Buscar proyecto…  /</span>
+        </div>
+        <div class="dash-body">
+          <div class="dash-stats">
+            <div class="on"><b>12</b>Proyectos</div>
+            <div><b>3</b>Sin subir o ficha sin actualizar</div>
+            <div><b>2</b>Prioridad alta</div>
+            <div><b>5</b>Sin tocar +30 días</div>
+          </div>
+          <div class="dash-focus">
+            <div><small>Para seguir ahora</small><strong>tienda</strong><p>Conectar el pago con Stripe en modo de prueba</p></div>
+            <span class="dash-btn">Copiar «retomar»</span>
+          </div>
+          <div class="dash-cards">
+            <div class="dash-card"><h4>tienda <span class="prio alta">alta</span></h4><p>Tienda online con Astro y Supabase</p><div class="bdgs"><span class="bdg">2 sin commit</span><span class="bdg bad">3 por bajar</span></div><div class="next">Conectar el pago con Stripe en modo de prueba</div></div>
+            <div class="dash-card"><h4>api-reservas <span class="prio media">media</span></h4><p>API de reservas en Spring Boot</p><div class="bdgs"><span class="bdg">relevo pendiente</span></div><div class="next">Terminar los tests del endpoint de cancelación</div></div>
+            <div class="dash-card"><h4>blog <span class="prio baja">baja</span></h4><p>Blog personal</p><div class="bdgs"><span class="bdg ok">al día</span></div><div class="next">Pasar las imágenes a webp</div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="dash-note">Maqueta con proyectos de ejemplo. El de verdad se abre en <code>http://localhost:4310</code>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cuatro vistas</span>
+      <h2>Lo que hay en cada pestaña.</h2>
+      <p>Cambia entre ellas con las teclas <code>1</code> a <code>4</code>.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card reveal"><span class="num">1</span><h3>Proyectos</h3><p>Una tarjeta por repo con su prioridad, su estado en git, el relevo pendiente y el siguiente paso. Arriba, el proyecto recomendado para seguir y los avisos de trabajo que no está en este equipo. Filtra por pendientes, prioridad o inactivos, y busca por nombre o tecnología.</p></div>
+      <div class="card reveal"><span class="num">2</span><h3>Tareas</h3><p>Las tareas de todos tus proyectos en un tablero: listas, en curso, en revisión y bloqueadas, con lo que espera cada una y el estado de su PR o issue de GitHub. Las crea y actualiza tu IA.</p></div>
+      <div class="card reveal"><span class="num">3</span><h3>Actividad</h3><p>Los tokens que el hub ha devuelto a tu IA cada día y por herramienta, y el informe de lo hecho en los últimos 7, 14 o 30 días, sacado de las fichas de cada proyecto y de los commits sin anotar.</p></div>
+      <div class="card reveal"><span class="num">4</span><h3>Instalación</h3><p>En qué <a href="{{href:clients}}">clientes de IA</a> está el servidor, las reglas y el hook de inicio, qué falta y un botón para volver a instalar, con copia de seguridad de cada archivo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Cada proyecto</span>
+      <h2>Todo lo que tu IA leería, en un panel.</h2>
+      <p>Al abrir un proyecto ves lo mismo que recibe tu IA al retomarlo, y puedes tocar lo que no necesita una conversación.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div><h3>Resumen</h3><p>Qué toca ahora, los avisos, el relevo pendiente, el estado y la última sesión. Los siguientes pasos se marcan o se añaden aquí, y la prioridad y la descripción se cambian sin abrir ningún archivo.</p></div></div>
+      <div class="step"><div><h3>Tareas</h3><p>Las del proyecto y los comentarios <code>TODO</code>, <code>FIXME</code> y <code>HACK</code> del código.</p></div></div>
+      <div class="step"><div><h3>Git y contexto</h3><p>Cambios sin commit, últimos commits, ramas y el archivo de contexto (<code>AGENTS.md</code>, <code>CLAUDE.md</code>…) leído como página.</p></div></div>
+      <div class="step"><div><h3>Abrir</h3><p>En VS Code, en el explorador, en una terminal o en GitHub. Y «Copiar retomar» para pegárselo a tu IA.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap narrow prose">
+    <h2>Sincronizar sin sustos</h2>
+    <p>El botón <b>Sincronizar</b> baja lo que haya por bajar y sube lo que esté sin subir en todos tus repos, pero antes te enseña el plan y espera a que lo confirmes. Solo hace avances rápidos: si un repo tiene cambios sin commit o ramas que se han separado, no lo toca y te dice por qué. Es lo único con lo que el hub hace <em>pull</em> o <em>push</em> en tus proyectos, y no está disponible para la IA.</p>
+    <h2>Atajos de teclado</h2>
+    <dl class="keys">
+      <dt>1 2 3 4</dt><dd>Proyectos, Tareas, Actividad e Instalación</dd>
+      <dt>/</dt><dd>Buscar</dd>
+      <dt>j · k</dt><dd>Siguiente y anterior proyecto; Intro lo abre</dd>
+      <dt>r</dt><dd>Copiar «retomar» del proyecto marcado</dd>
+      <dt>t</dt><dd>Tema claro u oscuro</dd>
+      <dt>?</dt><dd>Ver los atajos</dd>
+    </dl>
+    <h2>En tu equipo, y solo en él</h2>
+    <p>El dashboard escucha solo en <code>localhost</code> y rechaza peticiones con otro nombre de host. Lo que cambia algo exige una cabecera propia, así que otra web abierta en tu navegador no puede pedírselo. No tiene cuentas, ni telemetría, ni nada que se cargue de internet; solo consulta GitHub para listar tus repos sin clonar.</p>
+    <div class="callout"><b>Otro puerto:</b> <code>projecthub dashboard --puerto 4400</code>. Se refresca solo al volver a la pestaña, por ejemplo después de trabajar con tu IA.</div>
+  </div>
+</section>

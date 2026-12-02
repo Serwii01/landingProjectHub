@@ -1,0 +1,233 @@
+<!--{"title":"ProjectHub · Tu IA retoma cada proyecto donde lo dejaste","description":"ProjectHub da a cualquier asistente de IA la memoria de tus proyectos: qué es cada uno, en qué punto quedó y qué falta, en todos tus equipos. Con una llamada y una fracción de los tokens."}-->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <a class="pill" href="{{href:how}}#tareas"><span class="dot"></span>v{{version}} · tareas, búsqueda combinada y PR de GitHub</a>
+      <h1>Tu IA retoma cada proyecto <em>donde lo dejaste.</em></h1>
+      <p class="lead">ProjectHub le da a tu asistente (Claude, Cursor, Copilot, Gemini, Codex…) la memoria de tus proyectos: qué es cada uno, en qué punto quedó, qué falta y qué hay que hacer antes de tocar nada. En todos tus equipos, con una sola llamada y una fracción de los tokens.</p>
+      <div class="install" role="group" aria-label="Comando de instalación">
+        <span class="prompt" aria-hidden="true">$</span><code>npm install -g projecthub-selu</code><button class="copy" data-copy="npm install -g projecthub-selu">Copiar</button>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary arrow" href="{{href:guide}}#instalar">Empezar en 2 minutos</a>
+        <a class="btn" href="{{href:how}}">Cómo funciona</a>
+      </div>
+      <div class="trust"><span>Todo en tu equipo</span><span>Sin cuenta ni telemetría</span><span>Código abierto (MIT)</span></div>
+    </div>
+    <div class="term" role="img" aria-label="Ejemplo: el usuario dice «retomemos la tienda» y la IA responde con el estado del proyecto y un aviso de commits por bajar.">
+      <div class="term-bar"><i></i><i></i><i></i><span>~/proyectos · chat con tu IA</span></div>
+      <div class="term-body">
+        <p class="line"><span class="t-acc">Tú ›</span> retomemos la tienda</p>
+        <p class="line t-dim">● project-hub · <span class="t-tool">get_project_context</span>("tienda") · 355 tokens</p>
+        <p class="line"><span class="t-ok">IA ›</span> <b>mi-tienda</b>: tienda online en Astro con pagos en Stripe.</p>
+        <p class="line">Lo dejaste ayer en tu portátil: carrito terminado, falta la página de pago.</p>
+        <p class="line t-warn">⚠ Hay 2 commits por bajar de tu otro equipo.</p>
+        <p class="line">¿Hago <span class="t-acc">git pull</span> antes de seguir?</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat acc"><b>{{ahorro}}</b><span>tokens para retomar un proyecto (mediana)</span></div>
+      <div class="stat"><b>1<small> llamada</small></b><span>en vez de 3 o 4 para orientarse</span></div>
+      <div class="stat"><b>{{panorama}}<small> tokens</small></b><span>para ver el estado de tus {{proyectos}} proyectos</span></div>
+      <div class="stat"><b>0,5<small> s</small></b><span>para que tu IA sepa dónde estás al abrir la sesión</span></div>
+    </div>
+    <p class="note">Medido en {{proyectos}} repos reales. <a href="{{href:savings}}">Cómo se ha medido →</a></p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">El problema</span>
+      <h2>Cada chat con una IA empieza de cero.</h2>
+      <p>La IA no recuerda qué es tu proyecto, qué hiciste ayer ni qué te dejaste en el otro ordenador. Tú se lo explicas o ella lo explora, y las dos cosas cuestan tiempo y tokens.</p>
+    </div>
+    <div class="versus">
+      <div class="card before reveal">
+        <span class="tag">Sin ProjectHub</span>
+        <ul>
+          <li>«Este proyecto es una web en Astro que…», en cada chat nuevo.</li>
+          <li>La IA lee el README, el log y el árbol de archivos para orientarse: miles de tokens antes de empezar.</li>
+          <li>Empiezas a trabajar y el portátil tenía commits sin subir.</li>
+          <li>Se acaba el contexto a mitad de tarea y el siguiente chat no sabe por dónde iba.</li>
+          <li>Para mirar otro repo, le das rutas a mano.</li>
+        </ul>
+      </div>
+      <div class="card after reveal">
+        <span class="tag acc">Con ProjectHub</span>
+        <ul>
+          <li>«Retomemos la tienda» y la IA ya sabe qué es y dónde lo dejaste.</li>
+          <li>Un resumen de unos {{conHub}} tokens con el estado, los siguientes pasos y la última sesión.</li>
+          <li>Te avisa de commits por bajar o sin subir antes de tocar nada.</li>
+          <li>El trabajo a medias queda en un relevo que recibe el siguiente chat, aquí o en tu otro equipo.</li>
+          <li>Cualquier proyecto por su nombre, desde cualquier carpeta.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Qué hace</span>
+      <h2>La memoria de tus proyectos, para cualquier IA.</h2>
+      <p>Cuatro piezas sencillas que trabajan juntas. Ninguna te pide cambiar tu forma de trabajar.</p>
+    </div>
+    <div class="grid-4">
+      <a class="card reveal" href="{{href:how}}#ficha">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+        <h3>Una ficha en cada repo</h3>
+        <p><code>STATUS.md</code> guarda el estado, los siguientes pasos y las últimas sesiones. Viaja con git.</p>
+        <span class="link arrow">La ficha </span>
+      </a>
+      <a class="card reveal" href="{{href:how}}#avisos">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></div>
+        <h3>Avisos con instrucciones</h3>
+        <p>Commits por bajar, trabajo sin subir, ficha desactualizada… cada aviso dice a la IA qué hacer.</p>
+        <span class="link arrow">Los avisos </span>
+      </a>
+      <a class="card reveal" href="{{href:how}}#relevo">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+        <h3>Relevo entre chats y equipos</h3>
+        <p>El trabajo a medias queda anotado con el punto exacto y el siguiente paso.</p>
+        <span class="link arrow">El relevo </span>
+      </a>
+      <a class="card reveal" href="{{href:mcp}}">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></div>
+        <h3>Un servidor MCP</h3>
+        <p>El enchufe estándar entre tu IA y tus proyectos. Funciona igual en cualquier cliente.</p>
+        <span class="link arrow">Qué es MCP </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Lo que te aporta</span>
+        <h2>Menos tokens para orientarse, más para trabajar.</h2>
+        <p>Todo lo que entra en la conversación ocupa contexto: lo que tu IA lee para orientarse compite con tu código. ProjectHub responde breve y en texto, y da el detalle solo cuando hace falta.</p>
+        <ul class="checks">
+          <li><b>Respuestas más rápidas y baratas:</b> el modelo procesa menos texto en cada turno.</li>
+          <li><b>Conversaciones más largas</b> antes de que se llene el contexto.</li>
+          <li><b>Sin perder nada:</b> lo que se recorta dice dónde está entero.</li>
+        </ul>
+        <p class="more"><a class="btn arrow" href="{{href:savings}}">Ver todas las mediciones</a></p>
+      </div>
+      <div class="reveal">{{chart:proyectos}}</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Un día con ProjectHub</span>
+      <h2>Le hablas como siempre. El hub hace el resto.</h2>
+      <p>No hay comandos que memorizar: dices lo que quieres y la IA usa las herramientas del hub.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><span class="num">09:00 · empezar</span><h3>«¿Qué tengo pendiente?»</h3><p>Todos tus proyectos en una tabla: estado git, siguiente paso, avisos de hoy y por dónde seguir.</p></div>
+      <div class="card reveal"><span class="num">09:05 · retomar</span><h3>«Retomemos la tienda»</h3><p>Trae lo nuevo del remoto, revisa los avisos y te resume dónde lo dejaste.</p></div>
+      <div class="card reveal"><span class="num">11:30 · consultar</span><h3>«¿Cómo hice el login en el blog?»</h3><p>Busca primero en lo anotado y después en el código de tus otros proyectos, sin darle rutas.</p></div>
+      <div class="card reveal"><span class="num">13:45 · pausa</span><h3>«Sigo en casa»</h3><p>Deja un relevo con el punto exacto y el siguiente paso. Te propone commit y push para que el otro equipo lo vea.</p></div>
+      <div class="card reveal"><span class="num">18:00 · cerrar</span><h3>«Cerramos la sesión»</h3><p>Anota lo hecho en <code>STATUS.md</code>, marca los pasos completados y añade los nuevos.</p></div>
+      <div class="card reveal"><span class="num">viernes</span><h3>«¿Qué hice esta semana?»</h3><p>Sesiones anotadas y commits de todos tus proyectos, día a día. Listo para un informe.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Por qué ProjectHub</span>
+      <h2>¿No bastaba con un CLAUDE.md?</h2>
+      <p>El archivo de contexto dice cómo está hecho un proyecto. ProjectHub añade lo que cambia cada día, y funciona en todas tus IAs y todos tus equipos.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th></th><th>Solo AGENTS.md / CLAUDE.md</th><th>Memoria del asistente</th><th class="hl">ProjectHub</th></tr></thead>
+        <tbody>
+          <tr><td>Qué es el proyecto y cómo está hecho</td><td class="yes">Sí</td><td class="mid">A medias</td><td class="yes hl">Sí (usa tu archivo de contexto)</td></tr>
+          <tr><td>Dónde lo dejaste y qué falta</td><td class="no">No</td><td class="mid">A medias</td><td class="yes hl">Sí, en <code>STATUS.md</code></td></tr>
+          <tr><td>Commits por bajar o sin subir en otro equipo</td><td class="no">No</td><td class="no">No</td><td class="yes hl">Sí, con avisos</td></tr>
+          <tr><td>Otros proyectos por su nombre</td><td class="no">No</td><td class="no">No</td><td class="yes hl">Sí, desde cualquier carpeta</td></tr>
+          <tr><td>Igual en Claude, Cursor, Copilot, Gemini, Codex…</td><td class="mid">Según el cliente</td><td class="no">No, cada uno la suya</td><td class="yes hl">Sí, por MCP</td></tr>
+          <tr><td>Viaja contigo entre equipos</td><td class="yes">Sí, con git</td><td class="no">No</td><td class="yes hl">Sí, con git</td></tr>
+          <tr><td>Presupuesto de tokens con tests</td><td class="no">No</td><td class="no">No</td><td class="yes hl">Sí</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Compatible</span>
+      <h2>Para cualquier IA que hable MCP.</h2>
+      <p>El instalador detecta y configura estos clientes, con copia de seguridad de cada archivo que toca. Para cualquier otro, basta una línea de configuración.</p>
+    </div>
+    <div class="clients reveal">
+      <div class="client"><i>CC</i>Claude Code</div>
+      <div class="client"><i>CD</i>Claude Desktop</div>
+      <div class="client"><i>Cu</i>Cursor</div>
+      <div class="client"><i>VS</i>VS Code (Copilot)</div>
+      <div class="client"><i>Ws</i>Windsurf</div>
+      <div class="client"><i>Ge</i>Gemini CLI</div>
+      <div class="client"><i>Ag</i>Antigravity</div>
+      <div class="client"><i>Cx</i>Codex CLI</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Instalar</span>
+        <h2>En marcha en dos minutos.</h2>
+        <p>Necesitas Node.js 20 o superior y git. El instalador prepara la carpeta de datos, registra el servidor en tus clientes de IA y, si usas Claude Code, añade atajos y hooks. Se puede repetir sin miedo.</p>
+        <p class="more"><a class="btn arrow" href="{{href:guide}}#instalar">Guía de instalación</a></p>
+      </div>
+      <div class="reveal" style="display:grid;gap:12px">
+        <div class="code"><span class="label">1 · Instalar el paquete</span><button class="copy" data-copy="npm install -g projecthub-selu">Copiar</button><pre>npm install -g projecthub-selu</pre></div>
+        <div class="code"><span class="label">2 · Preparar este equipo</span><button class="copy" data-copy="projecthub instalar">Copiar</button><pre>projecthub instalar</pre></div>
+        <div class="code"><span class="label">3 · Reinicia tu IA y pídele</span><pre>¿Qué proyectos tengo pendientes?</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Preguntas</span>
+      <h2>Lo que suele preguntarse.</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>¿Mis proyectos salen de mi ordenador?</summary><p>No. ProjectHub se ejecuta en tu equipo y no tiene servidor propio ni telemetría. Lo que devuelve a la IA llega a su proveedor como cualquier otro mensaje de la conversación, así que solo sale lo que tu IA pide.</p></details>
+      <details><summary>¿Hace commits o push por su cuenta?</summary><p>Nunca en tus proyectos. Avisa de lo que hay por bajar o por subir y la IA te lo propone; tú decides. Además bloquea la lectura de <code>.env</code> y claves.</p></details>
+      <details><summary>¿Tengo que cambiar mi forma de trabajar?</summary><p>No. Sigues hablando con tu IA igual. Lo único nuevo es un <code>STATUS.md</code> en cada repo, que la propia IA crea y mantiene.</p></details>
+      <details><summary>¿Cuánto cuesta en tokens tenerlo conectado?</summary><p>Unos 120 tokens de instrucciones y unos 1.700 de definiciones de herramientas, que muchos clientes solo cargan cuando hacen falta. Al retomar un proyecto te ahorra unos 800 tokens de mediana, y más cuanto más grande es el repo. <a href="{{href:savings}}">Las cifras</a>.</p></details>
+    </div>
+    <p class="more" style="text-align:center"><a class="btn arrow" href="{{href:guide}}#faq">Todas las preguntas</a></p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Deja de explicarle tus proyectos a la IA.</h2>
+    <p>Instálalo una vez y retoma cualquier proyecto con una frase.</p>
+    <div class="install" role="group" aria-label="Comando de instalación"><span class="prompt" aria-hidden="true">$</span><code>npm install -g projecthub-selu</code><button class="copy" data-copy="npm install -g projecthub-selu">Copiar</button></div>
+    <div class="cta"><a class="btn btn-primary arrow" href="{{href:guide}}">Leer la guía</a><a class="btn" href="{{repo}}" target="_blank" rel="noopener">Ver en GitHub</a></div>
+  </div>
+</section>

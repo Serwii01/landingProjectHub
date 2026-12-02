@@ -1,0 +1,102 @@
+<!--{"title":"What is MCP · ProjectHub","description":"MCP (Model Context Protocol) explained without jargon: what it is, how a call works, what ProjectHub offers over MCP and what data leaves your machine."}-->
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{href:home}}">ProjectHub</a> / What is MCP</div>
+    <h1>What MCP is, without the jargon.</h1>
+    <p class="lead">MCP (<em>Model Context Protocol</em>) is an open standard that lets an AI assistant use external tools: read your files, query a database or, in this case, know your projects. Think of it as the USB-C of AI: one plug for any assistant and any tool.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">The problem it solves</span>
+      <h2>Before, every AI needed its own connector.</h2>
+      <p>Without a standard, each assistant needed its own integration with each tool: a plugin for one, an extension for another, a different API for the third. With <b style="color:var(--ink)">5 assistants and 5 tools</b> that was 25 integrations to maintain.</p>
+      <p>With MCP, each tool is written once as a <b style="color:var(--ink)">server</b> and each assistant once as a <b style="color:var(--ink)">client</b>. Any client talks to any server. That's why ProjectHub works the same in Claude, Cursor, Copilot, Gemini or Codex.</p>
+    </div>
+    <figure class="diagram reveal" style="margin:0">
+      <svg viewBox="0 0 480 300" role="img" aria-labelledby="m1t">
+        <title id="m1t">Several AI clients connected to several MCP servers through one protocol.</title>
+        <g font-size="13">
+          <rect class="d-box" x="10" y="20" width="130" height="44" rx="10"/><text x="28" y="47">Claude</text>
+          <rect class="d-box" x="10" y="80" width="130" height="44" rx="10"/><text x="28" y="107">Cursor</text>
+          <rect class="d-box" x="10" y="140" width="130" height="44" rx="10"/><text x="28" y="167">Copilot</text>
+          <rect class="d-box" x="10" y="200" width="130" height="44" rx="10"/><text x="28" y="227">Gemini · Codex</text>
+          <rect class="d-acc" x="196" y="20" width="88" height="224" rx="12"/>
+          <text x="240" y="128" text-anchor="middle" font-weight="600" font-size="15">MCP</text>
+          <text class="d-sub" x="240" y="148" text-anchor="middle">one protocol</text>
+          <rect class="d-acc" x="340" y="20" width="130" height="44" rx="10"/><text x="356" y="47" font-weight="600">ProjectHub</text>
+          <rect class="d-box" x="340" y="80" width="130" height="44" rx="10"/><text x="356" y="107">Files</text>
+          <rect class="d-box" x="340" y="140" width="130" height="44" rx="10"/><text x="356" y="167">Database</text>
+          <rect class="d-box" x="340" y="200" width="130" height="44" rx="10"/><text x="356" y="227">Browser…</text>
+          <path class="d-flow" d="M140 42H196M140 102H196M140 162H196M140 222H196M284 42H340M284 102H340M284 162H340M284 222H340"/>
+          <text class="d-sub" x="10" y="282">clients</text><text class="d-sub" x="340" y="282">servers</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The pieces</span>
+      <h2>Client, server and what they exchange.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><span class="num">Client</span><h3>Your assistant</h3><p>The app where you talk to the AI: Claude Code, Cursor, VS Code… It starts the servers you've configured and shows the model which tools exist.</p></div>
+      <div class="card reveal"><span class="num">Server</span><h3>The tool</h3><p>A program that offers capabilities. ProjectHub is a server that runs on your machine and talks to the client over standard input and output (<em>stdio</em>), with no network.</p></div>
+      <div class="card reveal"><span class="num">Messages</span><h3>What they exchange</h3><p><b style="color:var(--ink)">Tools</b> the model can call, <b style="color:var(--ink)">prompts</b> with ready-made procedures and <b style="color:var(--ink)">instructions</b> the client adds to the conversation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">One call, step by step</span>
+        <h2>What happens when you say “let's get back to the shop”.</h2>
+        <p>The model doesn't read your repos directly: it decides which tool to use and the client asks the server for it. You see the call and, depending on your client, can approve it or not.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><div><h3>The client presents the tools</h3><p>At the start, it tells the model that <code>get_project_context</code> exists and what it's for.</p></div></div>
+        <div class="step"><div><h3>The model decides to use it</h3><p>It reads your sentence and asks for <code>get_project_context("shop")</code>.</p></div></div>
+        <div class="step"><div><h3>ProjectHub answers on your machine</h3><p>Finds the repo by name, runs <code>git fetch</code>, reads <code>STATUS.md</code> and works out the warnings. Returns about {{conHub}} tokens of text.</p></div></div>
+        <div class="step"><div><h3>The model answers you</h3><p>With that summary it tells you what the project is, where you left it and what to do first.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">ProjectHub over MCP</span>
+      <h2>What it offers your AI.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><h3>9 tools</h3><p>Overview, context, search, map, file reading, saving progress, handoff, report and clone. <a href="{{href:how}}#server">See them</a>.</p></div>
+      <div class="card reveal"><h3>4 prompts</h3><p><code>proyectos</code>, <code>retomar</code>, <code>cerrar</code> and <code>relevo</code>: the full procedure for clients without shortcuts of their own.</p></div>
+      <div class="card reveal"><h3>Short instructions</h3><p>About 120 tokens that tell any AI how to work with your projects: follow the warnings, ask when a name is ambiguous, never push without permission.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow prose">
+    <h2>What data leaves my machine?</h2>
+    <p>ProjectHub runs on your machine and sends nothing anywhere on its own: it has no server of its own and no telemetry. But what it returns to your AI becomes part of the conversation, and if you use a cloud model, it reaches the provider like any other message.</p>
+    <p>That's why answers are brief and it blocks <code>.env</code> files, keys and paths outside your projects. It only queries GitHub to list your repos that aren't cloned yet and, if you link a PR, its status; with your token only if you set one.</p>
+    <h2>Which clients support it?</h2>
+    <p>Most current assistants: Claude Code and Claude Desktop, Cursor, VS Code with Copilot, Windsurf, Gemini CLI, Antigravity and Codex CLI, which the installer configures for you. For any other, add this to its configuration:</p>
+    <div class="code"><button class="copy" data-copy='{ "mcpServers": { "project-hub": { "command": "projecthub", "args": ["mcp"] } } }'>Copy</button><pre>{
+  "mcpServers": {
+    "project-hub": { "command": "projecthub", "args": ["mcp"] }
+  }
+}</pre></div>
+    <h2>Learn more</h2>
+    <p>The specification and the list of clients and servers are at <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">modelcontextprotocol.io</a>.</p>
+  </div>
+</section>

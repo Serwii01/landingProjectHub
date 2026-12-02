@@ -1,0 +1,67 @@
+<!--{"title":"AI clients · ProjectHub","description":"ProjectHub in Claude Code, Codex CLI, Gemini CLI, Antigravity, Windsurf, Cursor, VS Code and Claude Desktop: what it installs in each and how to use it where there are no hooks."}-->
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{href:home}}">ProjectHub</a> / Clients</div>
+    <h1>Works in your AI, whichever it is.</h1>
+    <p class="lead">The MCP server is the same for every client. Where the client allows it, the installer also adds a few rules and a start <em>hook</em> so the AI asks for the project's status without you telling it to.</p>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Three levels</span>
+      <h2>What each client gets.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><span class="num">1 · all</span><h3>MCP server</h3><p>The 9 tools, the 4 <em>prompts</em> (projects, resume, close and handoff) and each project's status as a resource, <code>projecthub://&lt;project&gt;/estado</code>. With this, everything works when you ask for it.</p></div>
+      <div class="card reveal"><span class="num">2 · rules</span><h3>Global rules</h3><p>A block of about 100 tokens in the client's rules file: ask for the status before working, save when done and never push without permission. The AI knows without being reminded.</p></div>
+      <div class="card reveal"><span class="num">3 · hook</span><h3>Start hook</h3><p>When a session opens in a project's folder, the client gets its status before your first message. No calls, in half a second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What it installs</span>
+      <h2>Client by client.</h2>
+      <p><code>projecthub instalar</code> detects the clients you have and backs up every file before touching it. <code>--sin-extras</code> installs the server only.</p>
+    </div>
+    <div class="table-wrap reveal"><table>
+      <thead><tr><th>Client</th><th>MCP server</th><th>Rules</th><th>Start hook</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude Code</b></td><td><code>~/.claude.json</code></td><td><code>~/.claude/CLAUDE.md</code></td><td>Yes, plus at the end of each turn and before compacting. Also the <code>/proyectos</code>, <code>/retomar</code>, <code>/cerrar</code> and <code>/relevo</code> shortcuts.</td></tr>
+        <tr><td><b>Codex CLI</b></td><td><code>~/.codex/config.toml</code></td><td><code>~/.codex/AGENTS.md</code></td><td>Yes, in <code>~/.codex/hooks.json</code>. Codex won't run it until you mark it as trusted in <code>/hooks</code>.</td></tr>
+        <tr><td><b>Gemini CLI</b></td><td><code>~/.gemini/settings.json</code></td><td><code>~/.gemini/GEMINI.md</code></td><td>Yes, in the same <code>settings.json</code>.</td></tr>
+        <tr><td><b>Antigravity</b></td><td><code>~/.gemini/antigravity/mcp_config.json</code></td><td><code>~/.gemini/GEMINI.md</code></td><td>No.</td></tr>
+        <tr><td><b>Windsurf</b></td><td><code>~/.codeium/windsurf/mcp_config.json</code></td><td><code>memories/global_rules.md</code></td><td>No.</td></tr>
+        <tr><td><b>Cursor</b></td><td><code>~/.cursor/mcp.json</code></td><td>By hand, in <em>Cursor Settings → Rules → User Rules</em>: the installer and the dashboard give you the text.</td><td>Not yet: there are reports that the hook's text doesn't always reach the model.</td></tr>
+        <tr><td><b>VS Code (Copilot)</b></td><td>your user <code>mcp.json</code></td><td>No.</td><td>No.</td></tr>
+        <tr><td><b>Claude Desktop</b></td><td><code>claude_desktop_config.json</code></td><td>No.</td><td>No.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow prose">
+    <h2>Without rules or a hook</h2>
+    <p>In clients that don't support them, the AI only uses the hub when you ask. There are three ways, from least to most direct:</p>
+    <ul>
+      <li><b>Ask in your own words:</b> "what projects do I have?", "let's resume the shop", "let's close the session". The server's instructions tell it which tool to use.</li>
+      <li><b>Use a <em>prompt</em>:</b> <code>retomar</code>, <code>cerrar</code>, <code>relevo</code> or <code>proyectos</code> carry the full procedure. Each client shows them its own way (a menu, <code>/</code> or <code>@</code>).</li>
+      <li><b>Attach the resource:</b> <code>projecthub://&lt;project&gt;/estado</code> is the same summary <code>get_project_context</code> returns, and it enters the conversation without spending a call.</li>
+    </ul>
+    <h2>Another client?</h2>
+    <p>Any MCP client works. Add this to its configuration and, if it has a rules file, paste in it the block <code>projecthub instalar</code> shows you:</p>
+    <div class="code"><button class="copy" data-copy='{ "mcpServers": { "project-hub": { "command": "projecthub", "args": ["mcp"] } } }'>Copy</button><pre>{
+  "mcpServers": {
+    "project-hub": { "command": "projecthub", "args": ["mcp"] }
+  }
+}</pre></div>
+    <h2>Check everything is in place</h2>
+    <p><code>projecthub doctor</code> tells you which client lacks the server, the rules or the hook, and how to fix it. The same, as a table with a reinstall button, in the dashboard's <b>Instalación</b> tab (<code>projecthub dashboard</code>).</p>
+    <div class="callout"><b>After installing or updating,</b> restart your AI client: MCP servers, rules and hooks are loaded at startup.</div>
+  </div>
+</section>

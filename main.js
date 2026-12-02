@@ -1,97 +1,85 @@
 (() => {
   const root = document.documentElement;
   const english = root.lang === "en";
+  const t = (es, en) => (english ? en : es);
   const nav = document.getElementById("nav");
   const themeBtn = document.getElementById("themeBtn");
   const menuBtn = document.getElementById("menuBtn");
   const links = document.getElementById("navLinks");
 
-  try {
-    const theme = localStorage.getItem("ph-theme");
-    if (theme === "light" || theme === "dark") root.dataset.theme = theme;
-  } catch { /* el tema del sistema sigue disponible */ }
-
-  themeBtn.addEventListener("click", () => {
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
-    try { localStorage.setItem("ph-theme", root.dataset.theme); } catch { /* el tema sigue activo en esta página */ }
+  // Tema: oscuro por defecto, claro si el visitante lo eligió
+  themeBtn?.addEventListener("click", () => {
+    const light = root.dataset.theme !== "light";
+    if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
+    try { localStorage.setItem("ph-theme", light ? "light" : "dark"); } catch { /* sigue activo en esta página */ }
   });
 
-  function setMenu(open) {
+  // Menú en móvil
+  const setMenu = (open) => {
     links.classList.toggle("open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.setAttribute("aria-label", english ? (open ? "Close menu" : "Open menu") : (open ? "Cerrar menú" : "Abrir menú"));
-  }
-
-  nav.classList.add("enhanced");
-  menuBtn.addEventListener("click", () => setMenu(!links.classList.contains("open")));
-  links.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setMenu(false);
+    menuBtn.setAttribute("aria-label", open ? t("Cerrar menú", "Close menu") : t("Abrir menú", "Open menu"));
+  };
+  menuBtn?.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+  links?.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && links?.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
   });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && links.classList.contains("open")) {
-      setMenu(false);
-      menuBtn.focus();
-    }
-  });
-  matchMedia("(max-width: 1180px)").addEventListener("change", () => setMenu(false));
+  matchMedia("(max-width: 900px)").addEventListener("change", () => setMenu(false));
 
-  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 8);
+  const onScroll = () => nav?.classList.toggle("scrolled", scrollY > 8);
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  const status = document.createElement("p");
-  status.className = "sr-only";
+  // Copiar al portapapeles
+  const status = Object.assign(document.createElement("p"), { className: "sr-only" });
   status.setAttribute("role", "status");
   document.body.append(status);
-  const timers = new WeakMap();
-
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      const field = document.createElement("textarea");
-      field.value = text;
-      field.className = "sr-only";
-      field.setAttribute("readonly", "");
-      field.setAttribute("aria-hidden", "true");
+  const copyText = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch {
+      const field = Object.assign(document.createElement("textarea"), { value: text, className: "sr-only" });
       document.body.append(field);
       field.select();
-      try { return document.execCommand("copy"); }
-      catch { return false; }
-      finally { field.remove(); }
+      try { return document.execCommand("copy"); } catch { return false; } finally { field.remove(); }
     }
-  }
-
+  };
   document.querySelectorAll("button[data-copy]").forEach((button) => {
     const label = button.textContent;
+    let timer;
     button.addEventListener("click", async () => {
-      clearTimeout(timers.get(button));
-      const copied = await copyText(button.dataset.copy);
-      button.focus({ preventScroll: true });
-      button.classList.toggle("done", copied);
-      button.textContent = copied ? (english ? "Copied" : "Copiado") : label;
-      status.textContent = copied
-        ? (english ? "Copied to clipboard." : "Copiado al portapapeles.")
-        : (english ? "Could not copy. Select the text to copy it manually." : "No se pudo copiar. Selecciona el texto para copiarlo manualmente.");
-      timers.set(button, setTimeout(() => {
-        button.textContent = label;
-        button.classList.remove("done");
-      }, 1600));
+      clearTimeout(timer);
+      const ok = await copyText(button.dataset.copy);
+      button.classList.toggle("done", ok);
+      button.textContent = ok ? t("Copiado", "Copied") : label;
+      status.textContent = ok ? t("Copiado al portapapeles.", "Copied to clipboard.") : t("No se pudo copiar.", "Could not copy.");
+      timer = setTimeout(() => { button.textContent = label; button.classList.remove("done"); }, 1600);
     });
   });
-  root.classList.add("interactive");
 
+  // Aparición al hacer scroll (y gráficos que crecen)
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     root.classList.add("motion");
-    const observer = new IntersectionObserver((entries) => {
+    const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add("in");
-        observer.unobserve(entry.target);
+        io.unobserve(entry.target);
       }
-    });
-    document.querySelectorAll(".reveal").forEach((section) => observer.observe(section));
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal, .chart, .term, .diagram").forEach((el) => io.observe(el));
+  }
+
+  // Índice de la guía: marca el apartado que se está leyendo
+  const toc = document.querySelector(".toc");
+  if (toc && "IntersectionObserver" in window) {
+    const items = new Map([...toc.querySelectorAll("a")].map((a) => [a.hash.slice(1), a]));
+    const spy = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        items.forEach((a) => a.classList.remove("on"));
+        items.get(entry.target.id)?.classList.add("on");
+      }
+    }, { rootMargin: "-60px 0px -60% 0px" });
+    items.forEach((_, id) => { const h = document.getElementById(id); if (h) spy.observe(h); });
   }
 })();

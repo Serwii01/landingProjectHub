@@ -1,0 +1,107 @@
+<!--{"title":"Ahorro de tokens y tiempo · ProjectHub","description":"Cuántos tokens, llamadas y segundos ahorra ProjectHub al retomar un proyecto, ver todos tus proyectos o seguir una tarea. Mediciones en repos reales y cómo se han hecho."}-->
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{href:home}}">ProjectHub</a> / Ahorro</div>
+    <h1>Lo justo para trabajar. Ni un token de más.</h1>
+    <p class="lead">Todo lo que tu IA lee ocupa contexto, cuesta dinero y tarda en procesarse. Estas son las mediciones de lo que ahorra ProjectHub en repos reales, y cómo se han hecho para que puedas repetirlas.</p>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat acc"><b>{{ahorro}}</b><span>tokens para retomar un proyecto (mediana de {{conFicha}})</span></div>
+      <div class="stat"><b>{{panorama}}<small> tokens</small></b><span>para el panorama de {{proyectos}} proyectos, en una llamada</span></div>
+      <div class="stat"><b>3 → 1</b><span>llamadas para orientarse en un repo</span></div>
+      <div class="stat"><b>0,5<small> s</small></b><span>de hook al abrir la sesión (antes 2,5 s)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Por qué importa</span>
+      <h2>Cada token cuenta tres veces.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><div class="ico">€</div><h3>Coste</h3><p>Los modelos cobran por token de entrada, y lo que entra al principio se vuelve a procesar en cada turno de la conversación.</p></div>
+      <div class="card reveal"><div class="ico">⏱</div><h3>Tiempo</h3><p>Menos texto que leer es una respuesta antes. Y una llamada en vez de tres son dos viajes de ida y vuelta menos.</p></div>
+      <div class="card reveal"><div class="ico">▤</div><h3>Contexto</h3><p>La ventana es finita. Lo que la IA lee para orientarse le quita sitio a tu código y acerca el momento de compactar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tokens</span>
+      <h2>De más de mil tokens a unos {{conHub}}.</h2>
+      <p>Sin el hub, la IA lee el README, el log y el estado de git para orientarse, y aun así no sabe dónde lo dejaste. Con el hub recibe un resumen de unos {{conHub}} tokens que sí lo dice. El archivo de contexto (<code>CLAUDE.md</code>, <code>AGENTS.md</code>…) no cuenta en ningún lado: el cliente lo carga igual con o sin el hub.</p>
+    </div>
+    <div class="reveal">{{chart:retomar}}</div>
+    <div style="height:18px"></div>
+    <div class="reveal">{{chart:proyectos}}</div>
+    <p class="note">Cada par de columnas es un repo: gris, lo que lee la IA sin el hub; naranja, el resumen del hub. Cuanto más largo es el README, más se ahorra. En el repo más pequeño (el último) pasa al revés: el resumen ocupa {{menorCon}} tokens y leerlo a mano, {{menorSin}}. Ahí el hub no ahorra tokens, pero dice dónde lo dejaste y avisa de lo pendiente en git.</p>
+    <div style="height:18px"></div>
+    <div class="reveal">{{chart:costeFijo}}</div>
+    <p class="note">Este coste se paga una vez por conversación y no está restado en los gráficos de arriba. Muchos clientes cargan las definiciones solo cuando hacen falta.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Llamadas y tiempo</span>
+      <h2>Una llamada en vez de varias.</h2>
+      <p>Cada llamada a una herramienta es un viaje de ida y vuelta al modelo. Juntar lo necesario en una sola respuesta ahorra tokens y, sobre todo, espera. Los dos flujos son de la versión {{version}}, medidos sobre el propio ProjectHub.</p>
+    </div>
+    <div class="grid-2">
+      <div class="reveal">{{chart:flujos}}</div>
+      <div class="reveal">{{chart:tiempos}}</div>
+    </div>
+    <div class="card reveal" style="margin-top:18px">
+      <h3>Cuánto tardas en empezar a trabajar</h3>
+      <div class="timeline" style="margin-top:18px">
+        <div class="tl-row"><b>Sin ProjectHub</b><div class="tl-steps"><span>Abres el chat</span><span>Le explicas el proyecto</span><span>Lee README, log y git</span><span>Miras si el otro equipo subió algo</span><span class="go">Empiezas</span></div></div>
+        <div class="tl-row"><b>Con ProjectHub</b><div class="tl-steps"><span>Abres el chat</span><span class="auto">El hook le da el estado · 0,5 s</span><span class="go">Empiezas</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cómo se consigue</span>
+      <h2>Ahorrar sin perder contexto.</h2>
+      <p>La regla del proyecto: las respuestas son breves por defecto, pero lo que se recorta siempre dice dónde está entero. Y todo tiene un test con un máximo de tokens.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><h3>Contexto breve y en texto</h3><p>Avisos, qué hacer ahora, estado, tres pasos y la última sesión. Sin nada repetido ni el peso de JSON.</p></div>
+      <div class="card reveal"><h3>Detalle bajo demanda</h3><p>Git, diff o la ficha completa solo cuando la IA los pide. Archivos por rango de líneas o por apartado.</p></div>
+      <div class="card reveal"><h3>Notas antes que código</h3><p><code>search</code> busca primero en lo anotado: una decisión explicada en una línea vale más que diez archivos.</p></div>
+      <div class="card reveal"><h3>Poco coste fijo</h3><p>Nueve herramientas con descripciones cortas e instrucciones de 120 tokens. Lo de cada caso va en los avisos.</p></div>
+      <div class="card reveal"><h3>Fichas con presupuesto</h3><p>Las sesiones antiguas pasan solas a <code>HISTORY.md</code> y avisa si tu <code>CLAUDE.md</code> crece demasiado.</p></div>
+      <div class="card reveal"><h3>Sin pedirlo dos veces</h3><p>En Claude Code, el hook de inicio da el resumen al abrir la sesión y <code>/retomar</code> no lo vuelve a pedir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="wrap narrow prose">
+    <h2>Cómo se ha medido</h2>
+    <p>Mediciones del {{fecha}} con ProjectHub {{version}} en los {{proyectos}} repos reales del autor ({{conFicha}} con <code>STATUS.md</code>): webs, APIs, apps de escritorio y este mismo proyecto. Se cuenta <b>1 token por cada 4 caracteres</b>, la aproximación habitual; el coste real depende del modelo.</p>
+    <ul>
+      <li><b>Retomar sin el hub es una estimación, no una sesión observada:</b> lo mínimo que una IA leería para orientarse, <code>README.md</code>, <code>git log -10</code> y <code>git status --short</code>, en tres llamadas. No incluye explorar el árbol de archivos, que suele costar bastante más, ni lo que tú escribes para explicarle el proyecto.</li>
+      <li><b>Retomar con el hub:</b> la respuesta de <code>get_project_context</code> en modo breve. Una llamada.</li>
+      <li><b>El archivo de contexto</b> (<code>CLAUDE.md</code>, <code>AGENTS.md</code>…) no se cuenta en ningún lado, porque el cliente lo carga igual con o sin el hub.</li>
+      <li><b>Panorama:</b> sin el hub no hay nada equivalente (habría que abrir cada repo), así que solo se da lo que ocupa la tabla de <code>list_projects</code>.</li>
+      <li><b>Coste fijo:</b> definiciones de las herramientas e instrucciones del servidor, de la versión 1 a la {{version}}. No está restado de los demás gráficos.</li>
+      <li><b>Escala:</b> en cada gráfico de barras, todas las filas comparten escala.</li>
+      <li><b>Flujos con tareas:</b> dos casos reales sobre el propio ProjectHub, contando definiciones, llamadas y respuestas. Tiempos: mediana con la caché caliente en la misma máquina.</li>
+      <li><b>Hook de inicio:</b> tiempo del hook <code>SessionStart</code> de Claude Code antes (2.0) y ahora, sin el <code>git fetch</code> si el último tiene menos de 10 minutos.</li>
+    </ul>
+    <div class="callout"><b>Compruébalo en tus proyectos:</b> <code>projecthub uso</code> enseña el coste fijo y los tokens que ha devuelto cada herramienta a tu IA. Los tests del proyecto fijan un máximo para cada respuesta.</div>
+  </div>
+</section>

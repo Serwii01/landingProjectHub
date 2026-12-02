@@ -1,0 +1,107 @@
+<!--{"title":"Token and time savings · ProjectHub","description":"How many tokens, calls and seconds ProjectHub saves when resuming a project, looking at all your projects or following a task. Measured on real repos, with the method."}-->
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{href:home}}">ProjectHub</a> / Savings</div>
+    <h1>Just enough to work. Not a token more.</h1>
+    <p class="lead">Everything your AI reads takes up context, costs money and takes time to process. These are measurements of what ProjectHub saves on real repos, and how they were made so you can repeat them.</p>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat acc"><b>{{ahorro}}</b><span>tokens to resume a project (median of {{conFicha}})</span></div>
+      <div class="stat"><b>{{panorama}}<small> tokens</small></b><span>for the overview of {{proyectos}} projects, in one call</span></div>
+      <div class="stat"><b>3 → 1</b><span>calls to get oriented in a repo</span></div>
+      <div class="stat"><b>0.5<small> s</small></b><span>start hook when the session opens (was 2.5 s)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why it matters</span>
+      <h2>Every token counts three times.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><div class="ico">$</div><h3>Cost</h3><p>Models charge per input token, and what enters early in the conversation is processed again on every turn.</p></div>
+      <div class="card reveal"><div class="ico">⏱</div><h3>Time</h3><p>Less text to read means an earlier answer. And one call instead of three is two fewer round trips.</p></div>
+      <div class="card reveal"><div class="ico">▤</div><h3>Context</h3><p>The window is finite. What the AI reads to get oriented takes room from your code and brings compaction closer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tokens</span>
+      <h2>From over a thousand tokens to about {{conHub}}.</h2>
+      <p>Without the hub, the AI reads the README, the log and the git status to get oriented, and still doesn't know where you left off. With the hub it gets a summary of about {{conHub}} tokens that does say so. The context file (<code>CLAUDE.md</code>, <code>AGENTS.md</code>…) counts on neither side: the client loads it with or without the hub.</p>
+    </div>
+    <div class="reveal">{{chart:retomar}}</div>
+    <div style="height:18px"></div>
+    <div class="reveal">{{chart:proyectos}}</div>
+    <p class="note">Each pair of columns is one repo: grey, what the AI reads without the hub; orange, the hub's summary. The longer the README, the bigger the saving. In the smallest repo (the last one) it goes the other way: the summary takes {{menorCon}} tokens and reading by hand, {{menorSin}}. There the hub saves no tokens, but it says where you left off and flags what's pending in git.</p>
+    <div style="height:18px"></div>
+    <div class="reveal">{{chart:costeFijo}}</div>
+    <p class="note">This cost is paid once per conversation and isn't subtracted in the charts above. Many clients load tool definitions only when needed.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Calls and time</span>
+      <h2>One call instead of several.</h2>
+      <p>Every tool call is a round trip to the model. Packing what's needed into a single answer saves tokens and, above all, waiting. Both workflows are from version {{version}}, measured on ProjectHub itself.</p>
+    </div>
+    <div class="grid-2">
+      <div class="reveal">{{chart:flujos}}</div>
+      <div class="reveal">{{chart:tiempos}}</div>
+    </div>
+    <div class="card reveal" style="margin-top:18px">
+      <h3>How long until you start working</h3>
+      <div class="timeline" style="margin-top:18px">
+        <div class="tl-row"><b>Without ProjectHub</b><div class="tl-steps"><span>Open the chat</span><span>Explain the project</span><span>It reads README, log and git</span><span>Check whether the other machine pushed</span><span class="go">Start</span></div></div>
+        <div class="tl-row"><b>With ProjectHub</b><div class="tl-steps"><span>Open the chat</span><span class="auto">The hook gives it the status · 0.5 s</span><span class="go">Start</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it's done</span>
+      <h2>Saving without losing context.</h2>
+      <p>The project's rule: answers are brief by default, but whatever is trimmed always says where to find it in full. And everything has a test with a token ceiling.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><h3>Brief, plain-text context</h3><p>Warnings, what to do now, status, three steps and the last session. Nothing repeated and none of JSON's weight.</p></div>
+      <div class="card reveal"><h3>Detail on demand</h3><p>Git, diff or the full status file only when the AI asks. Files by line range or by section.</p></div>
+      <div class="card reveal"><h3>Notes before code</h3><p><code>search</code> looks at what's been written down first: a decision explained in one line beats ten files.</p></div>
+      <div class="card reveal"><h3>Low fixed cost</h3><p>Nine tools with short descriptions and 120 tokens of instructions. Case-specific guidance goes in the warnings.</p></div>
+      <div class="card reveal"><h3>Status files on a budget</h3><p>Old sessions move to <code>HISTORY.md</code> on their own, and it warns if your <code>CLAUDE.md</code> grows too much.</p></div>
+      <div class="card reveal"><h3>Never asked twice</h3><p>In Claude Code, the start hook gives the summary when the session opens and <code>/retomar</code> doesn't ask again.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap narrow prose">
+    <h2>How it was measured</h2>
+    <p>Measured on {{fecha}} with ProjectHub {{version}} on the author's {{proyectos}} real repos ({{conFicha}} with <code>STATUS.md</code>): websites, APIs, desktop apps and this very project. It counts <b>1 token per 4 characters</b>, the usual approximation; actual cost depends on the model.</p>
+    <ul>
+      <li><b>Resuming without the hub is an estimate, not an observed session:</b> the minimum an AI would read to get oriented, <code>README.md</code>, <code>git log -10</code> and <code>git status --short</code>, in three calls. It doesn't include exploring the file tree, which usually costs a lot more, or what you type to explain the project.</li>
+      <li><b>Resuming with the hub:</b> the brief <code>get_project_context</code> answer. One call.</li>
+      <li><b>The context file</b> (<code>CLAUDE.md</code>, <code>AGENTS.md</code>…) isn't counted on either side, because the client loads it with or without the hub.</li>
+      <li><b>Overview:</b> there's no real equivalent without the hub (you'd open every repo), so only the size of the <code>list_projects</code> table is given.</li>
+      <li><b>Fixed cost:</b> tool definitions and server instructions, from version 1 to {{version}}. Not subtracted from the other charts.</li>
+      <li><b>Scale:</b> in each bar chart, all rows share one scale.</li>
+      <li><b>Task workflows:</b> two real cases on ProjectHub itself, counting definitions, calls and answers. Times: median with a warm cache on the same machine.</li>
+      <li><b>Start hook:</b> Claude Code's <code>SessionStart</code> hook before (2.0) and now, skipping <code>git fetch</code> if the last one is under 10 minutes old.</li>
+    </ul>
+    <div class="callout"><b>Check it on your projects:</b> <code>projecthub uso</code> shows the fixed cost and the tokens each tool has returned to your AI. The project's tests set a ceiling for every answer.</div>
+  </div>
+</section>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · ProjectHub</title>
+<meta name="description" content="ProjectHub guide: installation, daily use, Claude Code extras, CLI commands, MCP tools and their options, warnings, files and several machines.">
+<meta name="theme-color" content="#0c0d10">
+<meta property="og:title" content="Guide · ProjectHub">
+<meta property="og:description" content="ProjectHub guide: installation, daily use, Claude Code extras, CLI commands, MCP tools and their options, warnings, files and several machines.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="es" href="/guia/">
+<link rel="alternate" hreflang="en" href="/en/guide/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6b3d'/%3E%3Cpath d='M9 25V7h8.5a6 6 0 0 1 0 12H13' stroke='white' stroke-width='3.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem("ph-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/en/"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 25V7h8.5a6 6 0 0 1 0 12H13" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ProjectHub</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="/en/how-it-works/">How it works</a>
+      <a href="/en/dashboard/">Dashboard</a>
+      <a href="/en/savings/">Savings</a>
+      <a href="/en/what-is-mcp/">What is MCP</a>
+      <a href="/en/clients/">Clients</a>
+      <a href="/en/guide/" aria-current="page">Guide</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Switch between dark and light theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn-ghost btn-sm" href="/guia/" hreflang="es" lang="es" aria-label="Leer en español">ES</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Serwii01/ProjectHub" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span class="gh-label">GitHub</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/en/">ProjectHub</a> / Guide</div>
+    <h1>Guide</h1>
+    <p class="lead">Everything you need to install it, use it every day and understand what it does inside. In a hurry: <a href="#install">install</a> and <a href="#daily">daily use</a>.</p>
+  </div>
+</div>
+
+<div class="wrap docs">
+  <aside class="toc" aria-label="On this page">
+    <b>On this page</b>
+    <a href="#install">Install</a>
+    <a href="#daily">Daily use</a>
+    <a href="#claude-code">Claude Code</a>
+    <a href="#cli">Commands</a>
+    <a href="#tools">MCP tools</a>
+    <a href="#warnings">Warnings</a>
+    <a href="#files">Files and data</a>
+    <a href="#machines">Several machines</a>
+    <a href="#update">Updating</a>
+    <a href="#faq">Questions</a>
+  </aside>
+  <div class="prose">
+    <h2 id="install">Install</h2>
+    <p>You need <b>Node.js 20</b> or later and <b>git</b>.</p>
+    <div class="code"><span class="label">Install the package</span><button class="copy" data-copy="npm install -g projecthub-selu">Copy</button><pre>npm install -g projecthub-selu</pre></div>
+    <div class="code"><span class="label">Set up this machine</span><button class="copy" data-copy="projecthub instalar --idioma en">Copy</button><pre>projecthub instalar --idioma en</pre></div>
+    <p>The installer:</p>
+    <ol>
+      <li>Creates the data folder <code>~/.projecthub</code>.</li>
+      <li>Registers the <code>project-hub</code> server in the AI clients it finds, backing up every file it touches.</li>
+      <li>If you have Claude Code, adds its <a href="#claude-code">shortcuts, rules and hooks</a>; in Codex, Gemini CLI, Antigravity and Windsurf, their rules and, where possible, the start hook. <a href="/en/clients/">What each client gets</a>.</li>
+      <li>Looks for your projects (git repos) and tells you how many it found.</li>
+    </ol>
+    <p>Then <b>restart your AI client</b> and ask “which projects do I have?”. Safe to run again, for example with other options:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Option</th><th>What for</th></tr></thead>
+      <tbody>
+        <tr><td><code>--roots dir1,dir2</code></td><td>Folders where your projects live.</td></tr>
+        <tr><td><code>--github user</code></td><td>GitHub account to list repos you haven't cloned.</td></tr>
+        <tr><td><code>--clientes a,b</code></td><td>Register only in those clients; <code>todos</code> even if not detected; <code>ninguno</code> for none.</td></tr>
+        <tr><td><code>--equipo name</code></td><td>How your other machines see this one in warnings.</td></tr>
+        <tr><td><code>--idioma en</code></td><td>Language of new status files (Spanish by default).</td></tr>
+        <tr><td><code>--sin-extras</code></td><td>Don't install the Claude Code extras.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><b>A note on language:</b> the commands, shortcuts and tool options are in Spanish (<code>instalar</code>, <code>/retomar</code>, <code>tareas</code>…). Your AI answers in your language, and with <code>--idioma en</code> the status files are written in English.</div>
+    <p>A client that's not on the list? <a href="/en/clients/">Clients</a> has the line to add it by hand.</p>
+
+    <h2 id="daily">Daily use</h2>
+    <p>No commands to learn: talk to your AI as usual and it uses the hub.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>When…</th><th>Say</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td>You start the day</td><td>“What's pending?”</td><td>A table of all your projects with git status, next step, warnings and a recommendation.</td></tr>
+        <tr><td>You return to a project</td><td>“Let's get back to the shop”</td><td>Fetches what's new, handles the warnings and sums up where you left it.</td></tr>
+        <tr><td>You go for a task</td><td>“Resume the signup task”</td><td>Next step, blockers, code references and how to validate it.</td></tr>
+        <tr><td>You need something from another repo</td><td>“How did I do login in the blog?”</td><td>Searches your notes, then the code, without you giving paths.</td></tr>
+        <tr><td>You stop halfway</td><td>“I'll continue at home”</td><td>Leaves a handoff and suggests commit and push.</td></tr>
+        <tr><td>You finish</td><td>“Let's close the session”</td><td>Logs the session in <code>STATUS.md</code> and suggests commit and push.</td></tr>
+        <tr><td>You take stock</td><td>“What did I do this week?”</td><td>Sessions and commits across all your projects, day by day.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><b>A project without a status file:</b> the first time, the AI offers to create its <code>STATUS.md</code> by analysing the code. You can name projects by a prefix (“sho” works for “my-shop” if nothing else matches).</div>
+
+    <h2 id="claude-code">Claude Code extras</h2>
+    <p>Installed by <code>projecthub instalar</code> and skipped with <code>--sin-extras</code>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Extra</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>/proyectos</code></td><td>Overview of all your projects and what to do today.</td></tr>
+        <tr><td><code>/retomar &lt;name&gt;</code></td><td>Back to a project where you left it.</td></tr>
+        <tr><td><code>/cerrar</code></td><td>Saves progress in <code>STATUS.md</code> and suggests commit and push.</td></tr>
+        <tr><td><code>/relevo</code></td><td>Writes down unfinished work for another chat or machine.</td></tr>
+        <tr><td><code>SessionStart</code> hook</td><td>When the session opens in a project, Claude already has its status (half a second).</td></tr>
+        <tr><td><code>Stop</code> hook</td><td>Reminds you of <code>/cerrar</code> if there are unlogged commits and to push if there are unpushed ones, once per session.</td></tr>
+        <tr><td><code>PreCompact</code> hook</td><td>Before compacting, leaves an automatic handoff without overwriting a manual one.</td></tr>
+        <tr><td>Global rules</td><td>A short block in <code>~/.claude/CLAUDE.md</code> so Claude uses the hub in any session.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="cli">Commands</h2>
+    <p>The <code>projecthub</code> CLI sets up the machine and shows your projects without opening the AI.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Command</th><th>What it does</th><th>Options</th></tr></thead>
+      <tbody>
+        <tr><td><code>instalar</code></td><td>Sets up this machine. Safe to repeat.</td><td><a href="#install">see above</a></td></tr>
+        <tr><td><code>dashboard</code></td><td>Opens the local dashboard at <code>http://localhost:4310</code>.</td><td><code>--puerto N</code> <code>--no-open</code></td></tr>
+        <tr><td><code>proyectos</code></td><td>Table with the status of all your projects.</td><td><code>--json</code></td></tr>
+        <tr><td><code>informe</code></td><td>What was done in recent days.</td><td><code>--dias N</code></td></tr>
+        <tr><td><code>sync</code></td><td>Syncs settings across your machines.</td><td><code>--remote &lt;url&gt;</code></td></tr>
+        <tr><td><code>uso</code></td><td>Fixed token cost and tokens returned by each tool.</td><td></td></tr>
+        <tr><td><code>clientes</code></td><td>Known AI clients and whether they have the server.</td><td></td></tr>
+        <tr><td><code>doctor</code></td><td>Checks the installation and says how to fix what fails.</td><td></td></tr>
+        <tr><td><code>mcp</code></td><td>Starts the MCP server (your clients run it).</td><td></td></tr>
+        <tr><td><code>version</code></td><td>Shows the version.</td><td></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="tools">MCP tools</h2>
+    <p>What your AI can ask the hub for. All of them accept the project name or a prefix.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Tool</th><th>What for</th><th>Options</th></tr></thead>
+      <tbody>
+        <tr><td><code>list_projects</code></td><td>Overview of all projects, or the task board.</td><td><code>tareas</code> <code>project</code> <code>actualizar</code> <code>detalle</code></td></tr>
+        <tr><td><code>get_project_context</code></td><td>Resume a project or a task.</td><td><code>contexto</code> <code>detalle</code>: breve, git, completo · <code>diff</code> <code>tarea</code> <code>github</code> <code>actualizar</code></td></tr>
+        <tr><td><code>search</code></td><td>Search notes, code or everything.</td><td><code>en</code>: notas, codigo, todo · <code>project</code> <code>ruta</code> <code>tipo</code> <code>regex</code> <code>max</code></td></tr>
+        <tr><td><code>get_project_map</code></td><td>Repo structure, or one folder.</td><td><code>path</code></td></tr>
+        <tr><td><code>read_project_file</code></td><td>Read a file, whole or in parts.</td><td><code>desde</code> <code>hasta</code> <code>seccion</code></td></tr>
+        <tr><td><code>update_status</code></td><td>Save the session, steps, tasks and test results.</td><td><code>sesion</code> <code>completados</code> <code>nuevos_pasos</code> <code>estado</code> <code>decisiones</code> <code>problemas</code> <code>tarea</code> <code>pruebas</code> <code>prioridad</code> <code>descripcion</code> <code>fecha</code></td></tr>
+        <tr><td><code>save_handoff</code></td><td>Leave unfinished work.</td><td><code>haciendo</code> <code>siguiente</code> <code>hecho</code> <code>notas</code> <code>tarea</code> <code>pruebas</code></td></tr>
+        <tr><td><code>work_report</code></td><td>What was done in recent days.</td><td><code>dias</code> <code>tareas</code></td></tr>
+        <tr><td><code>clone_project</code></td><td>Clone a repo from your GitHub that isn't here.</td><td><code>repo</code></td></tr>
+      </tbody>
+    </table></div>
+    <h3>Tasks</h3>
+    <p>A task is created or updated with <code>update_status</code> and <code>tarea: {id, titulo, estado, prioridad, siguiente, criterios, depende_de, issue, pr}</code>. The states are <code>pendiente</code>, <code>en_curso</code>, <code>bloqueada</code>, <code>en_revision</code> and <code>hecha</code> (pending, in progress, blocked, in review, done). Dependencies are written as <code>project/id</code> and can point to another repo. They're stored in <code>.projecthub/tareas.json</code>.</p>
+
+    <h2 id="warnings">Warnings</h2>
+    <p>Each project comes with its warnings sorted by urgency. Each one carries the instruction for the AI; the first one rules.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Warning</th><th>Level</th><th>When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>commits_por_bajar</code> · <code>ramas_divergidas</code></td><td><span class="lvl alto">HIGH</span></td><td>The remote has work that isn't here. Suggests <code>git pull</code> first.</td></tr>
+        <tr><td><code>sin_subir_en_otro_equipo</code></td><td><span class="lvl alto">HIGH</span></td><td>Your other machine left unpushed commits or uncommitted changes.</td></tr>
+        <tr><td><code>relevo_pendiente</code></td><td><span class="lvl alto">HIGH</span></td><td>A previous chat left unfinished work.</td></tr>
+        <tr><td><code>hub_desactualizado</code> · <code>hub_sin_instalar</code></td><td><span class="lvl alto">HIGH</span></td><td>The hub itself is outdated or missing part of its install.</td></tr>
+        <tr><td><code>ficha_desactualizada</code></td><td><span class="lvl medio">MEDIUM</span></td><td>There are commits after the last time <code>STATUS.md</code> was updated.</td></tr>
+        <tr><td><code>cambios_sin_commit</code> · <code>commits_sin_subir</code></td><td><span class="lvl medio">MEDIUM</span></td><td>There's work your other machine won't see.</td></tr>
+        <tr><td><code>sin_status</code> · <code>sin_contexto</code></td><td><span class="lvl medio">MEDIUM</span></td><td>The status or context file is missing. The AI offers to create it.</td></tr>
+        <tr><td><code>no_editar</code> · <code>regla</code></td><td><span class="lvl info">INFO</span></td><td>Generated paths not to edit by hand, and project-specific rules.</td></tr>
+        <tr><td><code>fuente_de_otro</code> · <code>tiene_fuentes</code></td><td><span class="lvl info">INFO</span></td><td>Relationships between repos: where each change is made.</td></tr>
+        <tr><td><code>rama_con_otro_nombre</code> · <code>rama_secundaria</code></td><td><span class="lvl info">INFO</span></td><td>The local branch isn't the usual one.</td></tr>
+        <tr><td><code>contexto_largo</code> · <code>calidad_ficha</code></td><td><span class="lvl info">INFO</span></td><td>The context or status file costs too many tokens or is incomplete.</td></tr>
+        <tr><td><code>sin_prioridad</code> · <code>inactivo</code></td><td><span class="lvl info">INFO</span></td><td>No priority set, or untouched for over 30 days: asks whether to archive it.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="files">Files and data</h2>
+    <h3>In each repo</h3>
+    <ul>
+      <li><code>STATUS.md</code>: status, next steps and the last 5 sessions. Older ones move to <code>HISTORY.md</code>.</li>
+      <li><code>.projecthub/relevo.md</code>: a chat's unfinished work. Removed when the session is closed.</li>
+      <li><code>.projecthub/tareas.json</code>: the project's tasks, if you use them.</li>
+    </ul>
+    <h3>On your machine (<code>~/.projecthub</code>)</h3>
+    <ul>
+      <li><code>config.json</code>: shared by your machines. GitHub account, hidden repos and per-project data: description, priority, paths not to edit and rules.</li>
+      <li><code>local.json</code>: this machine's. Project folders, machine name and optional GitHub token.</li>
+      <li><code>cache/</code>, <code>backups/</code>, <code>projects.json</code>: generated.</li>
+    </ul>
+    <p>To use another folder, set the <code>PROJECTHUB_HOME</code> variable.</p>
+
+    <h2 id="machines">Several machines</h2>
+    <p>Each project's status travels in its repo: <b>push when you close and pull when you resume</b>. The hub reminds you with warnings and, if you work on two machines, tells one about what the other left unpushed.</p>
+    <p>To share the settings too (priorities, rules, each machine's unpushed work), create an empty private repo and run on each machine:</p>
+    <div class="code"><button class="copy" data-copy="projecthub sync --remote <your-private-repo-url>">Copy</button><pre>projecthub sync --remote &lt;your-private-repo-url&gt;</pre></div>
+    <p>From then on the server pulls the settings when resuming and pushes them when closing. The dashboard has a “Sync” button that shows the plan before doing anything and only fast-forwards.</p>
+
+    <h2 id="update">Updating</h2>
+    <div class="code"><button class="copy" data-copy="npm install -g projecthub-selu && projecthub instalar">Copy</button><pre>npm install -g projecthub-selu
+projecthub instalar</pre></div>
+    <p>Then restart your AI client. If the running server gets out of date, the hub itself tells you, and <code>projecthub doctor</code> checks everything else.</p>
+
+    <h2 id="faq">Questions</h2>
+    <div class="faq">
+      <details><summary>Do my projects leave my computer?</summary><p>ProjectHub sends nothing on its own: no server, no telemetry. What it returns to your AI is part of the conversation and, with a cloud model, reaches the provider like any message.</p></details>
+      <details><summary>Does it commit or push on its own?</summary><p>Never in your projects. The AI suggests and you confirm. The only git writes are in its own data folder, with <code>sync</code>.</p></details>
+      <details><summary>What if I already have a CLAUDE.md or AGENTS.md?</summary><p>Even better: the hub uses it as the context file (how the project is built) and the status file adds where you left it. If it grows too much, it warns you.</p></details>
+      <details><summary>Does it work with projects that aren't Node?</summary><p>Yes. Any git repo: Java, Python, PHP, Go… It detects the stack to describe it, but doesn't depend on it.</p></details>
+      <details><summary>How many tokens does it cost to keep connected?</summary><p>About 120 tokens of instructions and about 1,700 of definitions, which many clients only load when needed. See it with <code>projecthub uso</code>. <a href="/en/savings/">Full measurements</a>.</p></details>
+      <details><summary>How do I uninstall it?</summary><p><code>npm uninstall -g projecthub-selu</code> and remove the <code>project-hub</code> entry from your clients' configuration (there are copies in <code>~/.projecthub/backups</code>). The status files in your repos are plain Markdown and stay.</p></details>
+    </div>
+  </div>
+</div>
+<div class="wrap"><nav class="next" aria-label="Pages">
+  <a href="/en/clients/"><small>← Previous</small><span>Clients</span></a>
+  <span></span>
+</nav></div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="/en/"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 25V7h8.5a6 6 0 0 1 0 12H13" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ProjectHub</a><p>Your projects and where you left them, within reach of any AI.</p></div>
+      <div><b>Product</b><a href="/en/how-it-works/">How it works</a><a href="/en/dashboard/">Dashboard</a><a href="/en/savings/">Savings</a><a href="/en/guide/#install">Install</a></div>
+      <div><b>Learn</b><a href="/en/what-is-mcp/">What is MCP</a><a href="/en/clients/">Clients</a><a href="/en/guide/">Guide</a><a href="/en/guide/#faq">FAQ</a></div>
+      <div><b>Project</b><a href="https://github.com/Serwii01/ProjectHub" target="_blank" rel="noopener">GitHub</a><a href="https://www.npmjs.com/package/projecthub-selu" target="_blank" rel="noopener">npm</a><a href="https://github.com/Serwii01/ProjectHub/issues" target="_blank" rel="noopener">Issues</a></div>
+    </div>
+    <div class="foot-end"><span>Open source · MIT · v2.2</span><span>Made for working with AI without repeating yourself.</span></div>
+  </div>
+</footer>
+<script src="/main.js" defer></script>
+</body>
+</html>

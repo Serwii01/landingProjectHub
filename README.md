@@ -1,19 +1,45 @@
-# ProjectHub · landing
+# ProjectHub · web
 
-Página de presentación de [ProjectHub](https://github.com/Serwii01/ProjectHub): servidor MCP, CLI y dashboard local que dan a cualquier IA acceso a tus proyectos y a dónde los dejaste.
+Web de [ProjectHub](https://github.com/Serwii01/ProjectHub): servidor MCP, CLI y dashboard local que dan a cualquier IA la memoria de tus proyectos.
 
-Español en `index.html` e inglés en `en/index.html`. HTML, CSS y JavaScript sin dependencias ni compilación; solo carga las fuentes de Google Fonts.
+HTML, CSS y JavaScript sin dependencias. Las páginas se generan con un script de Node sin paquetes y el resultado se versiona, así que el hosting las sirve tal cual, sin compilar.
 
 ```text
-index.html      español
-en/index.html   inglés
-styles.css      estilos comunes (tema claro y oscuro)
-main.js         tema, menú en móvil, botones de copiar y animaciones
+src/medidas.json       cifras medidas por ProjectHub (npm run medir) → no se tocan a mano
+src/datos.mjs          datos de los gráficos: lo medido y lo histórico (versión 1, flujos, hook)
+src/es/*.html          contenido en español   ┐ cada archivo empieza con un comentario
+src/en/*.html          contenido en inglés    ┘ {"title", "description"}
+build.mjs              plantilla común (cabecera, pie, gráficos) → genera las páginas
+styles.css · main.js   estilos y comportamiento comunes (tema, menú, copiar, animaciones)
+
+index.html             portada        /             /en/
+como-funciona/         cómo funciona  /como-funciona/  /en/how-it-works/
+ahorro/                ahorro         /ahorro/      /en/savings/
+que-es-mcp/            qué es MCP     /que-es-mcp/  /en/what-is-mcp/
+guia/                  guía           /guia/        /en/guide/
 ```
+
+## Cambiar algo
+
+1. Edita `src/es/<página>.html` y su pareja en `src/en/`. Dentro puedes usar `{{href:how}}` (enlace a otra página en el mismo idioma), `{{chart:proyectos}}` (un gráfico de `build.mjs`), `{{version}}`, `{{repo}}` y las cifras medidas: `{{ahorro}}`, `{{conHub}}`, `{{panorama}}`, `{{proyectos}}`, `{{conFicha}}`, `{{menorSin}}`, `{{menorCon}}`, `{{definiciones}}` y `{{fecha}}`.
+2. Genera las páginas y súbelas junto con el código fuente:
+
+```bash
+node build.mjs
+```
+
+Para actualizar las cifras, mídelas con ProjectHub y vuelve a generar:
+
+```bash
+cd ../ProjectHub && npm run medir -- --web ../landingProjectHub
+cd ../landingProjectHub && node build.mjs
+```
+
+El método está en `ProjectHub/scripts/medir.mjs` y en el apartado «Cómo se ha medido» de `src/*/savings.html`: si cambia uno, cambia el otro.
 
 ## Verla en local
 
-Abre `index.html` en el navegador, o sirve la carpeta para que los enlaces entre idiomas funcionen igual que publicados:
+Los enlaces son absolutos (`/guia/`), así que hay que servir la carpeta:
 
 ```bash
 npx serve .
@@ -21,4 +47,4 @@ npx serve .
 
 ## Publicarla
 
-Cualquier hosting estático sirve tal cual (GitHub Pages, Netlify, Vercel, Cloudflare Pages). En GitHub Pages: *Settings → Pages → Deploy from a branch → main / (root)*.
+Vercel la publica al hacer push a `main`. `.vercelignore` deja fuera `src/` y `build.mjs`.

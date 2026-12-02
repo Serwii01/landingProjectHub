@@ -1,0 +1,93 @@
+<!--{"title":"Dashboard · ProjectHub","description":"ProjectHub's local dashboard: all your projects at a glance, tasks, token usage, work report and installation, on your machine and sending nothing anywhere."}-->
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{href:home}}">ProjectHub</a> / Dashboard</div>
+    <h1>All your projects, at a glance.</h1>
+    <p class="lead">What your AI knows about your projects, for you too: what's next in each, what hasn't been pushed, which tasks are waiting and how much context the hub uses. It's a web page that runs on your machine and sends nothing anywhere.</p>
+    <div class="code" style="max-width:420px;margin-top:22px"><button class="copy" data-copy="projecthub dashboard">Copy</button><pre>projecthub dashboard</pre></div>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <figure class="reveal" style="margin:0">
+      <div class="dash" role="img" aria-label="Dashboard mock-up with three example projects">
+        <div class="dash-bar">
+          <span class="logo-mark"><svg width="12" height="12" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 25V7h8.5a6 6 0 0 1 0 12H13" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <b>ProjectHub</b>
+          <span class="dash-tabs"><span class="on">Proyectos</span><span>Tareas</span><span>Actividad</span><span>Instalación</span></span>
+          <span class="dash-search">Buscar proyecto…  /</span>
+        </div>
+        <div class="dash-body">
+          <div class="dash-stats">
+            <div class="on"><b>12</b>Projects</div>
+            <div><b>3</b>Unpushed or status out of date</div>
+            <div><b>2</b>High priority</div>
+            <div><b>5</b>Untouched for 30+ days</div>
+          </div>
+          <div class="dash-focus">
+            <div><small>Up next</small><strong>shop</strong><p>Hook up Stripe payments in test mode</p></div>
+            <span class="dash-btn">Copy “resume”</span>
+          </div>
+          <div class="dash-cards">
+            <div class="dash-card"><h4>shop <span class="prio alta">high</span></h4><p>Online shop with Astro and Supabase</p><div class="bdgs"><span class="bdg">2 uncommitted</span><span class="bdg bad">3 to pull</span></div><div class="next">Hook up Stripe payments in test mode</div></div>
+            <div class="dash-card"><h4>bookings-api <span class="prio media">medium</span></h4><p>Bookings API in Spring Boot</p><div class="bdgs"><span class="bdg">pending handoff</span></div><div class="next">Finish the tests for the cancel endpoint</div></div>
+            <div class="dash-card"><h4>blog <span class="prio baja">low</span></h4><p>Personal blog</p><div class="bdgs"><span class="bdg ok">up to date</span></div><div class="next">Convert images to webp</div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="dash-note">Mock-up with example projects. The interface is in Spanish; the real one opens at <code>http://localhost:4310</code>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Four views</span>
+      <h2>What each tab has.</h2>
+      <p>Switch between them with keys <code>1</code> to <code>4</code>.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card reveal"><span class="num">1</span><h3>Projects</h3><p>One card per repo with its priority, git status, pending handoff and next step. On top, the recommended project to continue and warnings about work that isn't on this machine. Filter by pending, priority or inactive, and search by name or technology.</p></div>
+      <div class="card reveal"><span class="num">2</span><h3>Tasks</h3><p>The tasks of all your projects on one board: ready, in progress, in review and blocked, with what each is waiting for and the state of its GitHub PR or issue. Your AI creates and updates them.</p></div>
+      <div class="card reveal"><span class="num">3</span><h3>Activity</h3><p>The tokens the hub has returned to your AI each day and per tool, and a report of what was done in the last 7, 14 or 30 days, taken from each project's status file and unlogged commits.</p></div>
+      <div class="card reveal"><span class="num">4</span><h3>Installation</h3><p>Which <a href="{{href:clients}}">AI clients</a> have the server, the rules and the start hook, what's missing, and a button to reinstall, backing up every file.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Each project</span>
+      <h2>Everything your AI would read, in one panel.</h2>
+      <p>Opening a project shows the same thing your AI gets when resuming it, and lets you change what doesn't need a conversation.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div><h3>Summary</h3><p>What's next, warnings, the pending handoff, status and last session. Tick or add next steps here, and change priority and description without opening a file.</p></div></div>
+      <div class="step"><div><h3>Tasks</h3><p>The project's tasks and the <code>TODO</code>, <code>FIXME</code> and <code>HACK</code> comments in its code.</p></div></div>
+      <div class="step"><div><h3>Git and context</h3><p>Uncommitted changes, recent commits, branches and the context file (<code>AGENTS.md</code>, <code>CLAUDE.md</code>…) rendered as a page.</p></div></div>
+      <div class="step"><div><h3>Open</h3><p>In VS Code, the file explorer, a terminal or GitHub. And “Copy resume” to paste into your AI.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap narrow prose">
+    <h2>Sync without surprises</h2>
+    <p>The <b>Sincronizar</b> button pulls what needs pulling and pushes what hasn't been pushed across all your repos, but first it shows you the plan and waits for you to confirm. It only fast-forwards: if a repo has uncommitted changes or diverged branches, it leaves it alone and tells you why. It's the only way the hub pulls or pushes in your projects, and it isn't available to the AI.</p>
+    <h2>Keyboard shortcuts</h2>
+    <dl class="keys">
+      <dt>1 2 3 4</dt><dd>Projects, Tasks, Activity and Installation</dd>
+      <dt>/</dt><dd>Search</dd>
+      <dt>j · k</dt><dd>Next and previous project; Enter opens it</dd>
+      <dt>r</dt><dd>Copy “resume” for the selected project</dd>
+      <dt>t</dt><dd>Light or dark theme</dd>
+      <dt>?</dt><dd>Show the shortcuts</dd>
+    </dl>
+    <h2>On your machine, and only there</h2>
+    <p>The dashboard listens only on <code>localhost</code> and rejects requests with any other host name. Anything that changes something needs a custom header, so another website open in your browser can't trigger it. No accounts, no telemetry, nothing loaded from the internet; it only queries GitHub to list your repos that aren't cloned.</p>
+    <div class="callout"><b>Another port:</b> <code>projecthub dashboard --puerto 4400</code>. It refreshes by itself when you come back to the tab, for example after working with your AI.</div>
+  </div>
+</section>

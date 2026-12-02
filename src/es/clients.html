@@ -1,0 +1,67 @@
+<!--{"title":"Clientes de IA · ProjectHub","description":"ProjectHub en Claude Code, Codex CLI, Gemini CLI, Antigravity, Windsurf, Cursor, VS Code y Claude Desktop: qué instala en cada uno y cómo usarlo donde no hay hooks."}-->
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{href:home}}">ProjectHub</a> / Clientes</div>
+    <h1>Funciona en tu IA, sea cual sea.</h1>
+    <p class="lead">El servidor MCP es el mismo para todos los clientes. Donde el cliente lo permite, el instalador añade además unas reglas y un <em>hook</em> de inicio para que la IA pida el estado del proyecto sin que se lo digas.</p>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tres niveles</span>
+      <h2>Lo que hay en cada cliente.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><span class="num">1 · todos</span><h3>Servidor MCP</h3><p>Las 9 herramientas, los 4 <em>prompts</em> (proyectos, retomar, cerrar y relevo) y el estado de cada proyecto como recurso, <code>projecthub://&lt;proyecto&gt;/estado</code>. Con esto ya funciona todo si se lo pides.</p></div>
+      <div class="card reveal"><span class="num">2 · reglas</span><h3>Reglas globales</h3><p>Un bloque de unos 100 tokens en el archivo de reglas del cliente: pedir el estado antes de trabajar, guardar al terminar y no hacer push sin permiso. La IA lo sabe sin que se lo recuerdes.</p></div>
+      <div class="card reveal"><span class="num">3 · hook</span><h3>Hook de inicio</h3><p>Al abrir la sesión en la carpeta de un proyecto, el cliente recibe su estado antes de tu primer mensaje. Sin llamadas y en medio segundo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Qué instala</span>
+      <h2>Cliente a cliente.</h2>
+      <p><code>projecthub instalar</code> detecta los clientes que tienes y hace copia de seguridad de cada archivo antes de tocarlo. <code>--sin-extras</code> deja solo el servidor.</p>
+    </div>
+    <div class="table-wrap reveal"><table>
+      <thead><tr><th>Cliente</th><th>Servidor MCP</th><th>Reglas</th><th>Hook de inicio</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude Code</b></td><td><code>~/.claude.json</code></td><td><code>~/.claude/CLAUDE.md</code></td><td>Sí, y también al terminar cada turno y antes de compactar. Además, los atajos <code>/proyectos</code>, <code>/retomar</code>, <code>/cerrar</code> y <code>/relevo</code>.</td></tr>
+        <tr><td><b>Codex CLI</b></td><td><code>~/.codex/config.toml</code></td><td><code>~/.codex/AGENTS.md</code></td><td>Sí, en <code>~/.codex/hooks.json</code>. Codex no lo ejecuta hasta que lo marcas como de confianza en <code>/hooks</code>.</td></tr>
+        <tr><td><b>Gemini CLI</b></td><td><code>~/.gemini/settings.json</code></td><td><code>~/.gemini/GEMINI.md</code></td><td>Sí, en el mismo <code>settings.json</code>.</td></tr>
+        <tr><td><b>Antigravity</b></td><td><code>~/.gemini/antigravity/mcp_config.json</code></td><td><code>~/.gemini/GEMINI.md</code></td><td>No.</td></tr>
+        <tr><td><b>Windsurf</b></td><td><code>~/.codeium/windsurf/mcp_config.json</code></td><td><code>memories/global_rules.md</code></td><td>No.</td></tr>
+        <tr><td><b>Cursor</b></td><td><code>~/.cursor/mcp.json</code></td><td>A mano, en <em>Cursor Settings → Rules → User Rules</em>: el instalador y el dashboard te dan el texto.</td><td>Todavía no: hay informes de que el texto del hook no siempre llega al modelo.</td></tr>
+        <tr><td><b>VS Code (Copilot)</b></td><td><code>mcp.json</code> de tu usuario</td><td>No.</td><td>No.</td></tr>
+        <tr><td><b>Claude Desktop</b></td><td><code>claude_desktop_config.json</code></td><td>No.</td><td>No.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow prose">
+    <h2>Sin reglas ni hook</h2>
+    <p>En los clientes que no los admiten, la IA solo usa el hub cuando se lo pides. Hay tres formas, de menos a más directa:</p>
+    <ul>
+      <li><b>Pídeselo con tus palabras:</b> «¿qué proyectos tengo?», «retomemos la tienda», «cerramos la sesión». Las instrucciones del servidor le dicen qué herramienta usar.</li>
+      <li><b>Usa un <em>prompt</em>:</b> <code>retomar</code>, <code>cerrar</code>, <code>relevo</code> o <code>proyectos</code> traen el procedimiento completo. Cada cliente los muestra a su manera (en un menú, con <code>/</code> o con <code>@</code>).</li>
+      <li><b>Adjunta el recurso:</b> <code>projecthub://&lt;proyecto&gt;/estado</code> es el mismo resumen que da <code>get_project_context</code>, y entra en la conversación sin gastar una llamada.</li>
+    </ul>
+    <h2>¿Otro cliente?</h2>
+    <p>Cualquier cliente MCP vale. Añade esto a su configuración y, si tiene un archivo de reglas, copia en él el bloque que te enseña <code>projecthub instalar</code>:</p>
+    <div class="code"><button class="copy" data-copy='{ "mcpServers": { "project-hub": { "command": "projecthub", "args": ["mcp"] } } }'>Copiar</button><pre>{
+  "mcpServers": {
+    "project-hub": { "command": "projecthub", "args": ["mcp"] }
+  }
+}</pre></div>
+    <h2>Comprobar que está todo</h2>
+    <p><code>projecthub doctor</code> dice qué cliente no tiene el servidor, las reglas o el hook, y cómo arreglarlo. Lo mismo, en tabla y con un botón para volver a instalar, en la pestaña <b>Instalación</b> del dashboard (<code>projecthub dashboard</code>).</p>
+    <div class="callout"><b>Después de instalar o actualizar,</b> reinicia tu cliente de IA: los servidores MCP, las reglas y los hooks se cargan al arrancar.</div>
+  </div>
+</section>

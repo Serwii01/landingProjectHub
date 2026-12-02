@@ -1,0 +1,175 @@
+<!--{"title":"Guía · ProjectHub","description":"Guía de ProjectHub: instalación, uso diario, extras de Claude Code, comandos de la CLI, herramientas MCP con sus opciones, avisos, archivos y varios equipos."}-->
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{href:home}}">ProjectHub</a> / Guía</div>
+    <h1>Guía</h1>
+    <p class="lead">Todo lo necesario para instalarlo, usarlo cada día y entender qué hace por dentro. Si tienes prisa: <a href="#instalar">instalar</a> y <a href="#uso">uso diario</a>.</p>
+  </div>
+</div>
+
+<div class="wrap docs">
+  <aside class="toc" aria-label="En esta página">
+    <b>En esta página</b>
+    <a href="#instalar">Instalar</a>
+    <a href="#uso">Uso diario</a>
+    <a href="#claude-code">Claude Code</a>
+    <a href="#cli">Comandos</a>
+    <a href="#herramientas">Herramientas MCP</a>
+    <a href="#avisos">Avisos</a>
+    <a href="#archivos">Archivos y datos</a>
+    <a href="#equipos">Varios equipos</a>
+    <a href="#actualizar">Actualizar</a>
+    <a href="#faq">Preguntas</a>
+  </aside>
+  <div class="prose">
+    <h2 id="instalar">Instalar</h2>
+    <p>Necesitas <b>Node.js 20</b> o superior y <b>git</b>.</p>
+    <div class="code"><span class="label">Instalar el paquete</span><button class="copy" data-copy="npm install -g projecthub-selu">Copiar</button><pre>npm install -g projecthub-selu</pre></div>
+    <div class="code"><span class="label">Preparar este equipo</span><button class="copy" data-copy="projecthub instalar">Copiar</button><pre>projecthub instalar</pre></div>
+    <p>El instalador:</p>
+    <ol>
+      <li>Crea la carpeta de datos <code>~/.projecthub</code>.</li>
+      <li>Registra el servidor <code>project-hub</code> en los clientes de IA que encuentre, con copia de seguridad de cada archivo que toca.</li>
+      <li>Si tienes Claude Code, añade sus <a href="#claude-code">atajos, reglas y hooks</a>; en Codex, Gemini CLI, Antigravity y Windsurf, sus reglas y, donde se puede, el hook de inicio. <a href="{{href:clients}}">Qué hay en cada cliente</a>.</li>
+      <li>Busca tus proyectos (repos git) y te dice cuántos ha encontrado.</li>
+    </ol>
+    <p>Después <b>reinicia tu cliente de IA</b> y pídele «¿qué proyectos tengo?». Se puede repetir sin miedo, por ejemplo con otras opciones:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Opción</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td><code>--roots dir1,dir2</code></td><td>Carpetas donde buscar proyectos.</td></tr>
+        <tr><td><code>--github usuario</code></td><td>Cuenta de GitHub de la que listar los repos que no tienes clonados.</td></tr>
+        <tr><td><code>--clientes a,b</code></td><td>Registrar solo en esos clientes; <code>todos</code> aunque no se detecten; <code>ninguno</code>.</td></tr>
+        <tr><td><code>--equipo nombre</code></td><td>Cómo ven este equipo tus otros equipos en los avisos.</td></tr>
+        <tr><td><code>--idioma en</code></td><td>Idioma de las fichas nuevas (español por defecto).</td></tr>
+        <tr><td><code>--sin-extras</code></td><td>No instalar los extras de Claude Code.</td></tr>
+      </tbody>
+    </table></div>
+    <p>¿Otro cliente que no está en la lista? En <a href="{{href:clients}}">clientes</a> tienes la línea para añadirlo a mano.</p>
+
+    <h2 id="uso">Uso diario</h2>
+    <p>No hay comandos que aprender: hablas con tu IA como siempre y ella usa el hub.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Cuando…</th><th>Dile</th><th>Qué pasa</th></tr></thead>
+      <tbody>
+        <tr><td>Empiezas el día</td><td>«¿Qué tengo pendiente?»</td><td>Tabla de todos tus proyectos con estado git, siguiente paso, avisos y una recomendación.</td></tr>
+        <tr><td>Vuelves a un proyecto</td><td>«Retomemos la tienda»</td><td>Trae lo nuevo del remoto, atiende los avisos y resume dónde lo dejaste.</td></tr>
+        <tr><td>Vas a por una tarea</td><td>«Retoma la tarea del registro»</td><td>Siguiente paso, bloqueos, referencias de código y cómo validarla.</td></tr>
+        <tr><td>Necesitas algo de otro repo</td><td>«¿Cómo hice el login en el blog?»</td><td>Busca en lo anotado y después en el código, sin darle rutas.</td></tr>
+        <tr><td>Paras a medias</td><td>«Sigo en casa»</td><td>Deja un relevo y te propone commit y push.</td></tr>
+        <tr><td>Terminas</td><td>«Cerramos la sesión»</td><td>Anota la sesión en <code>STATUS.md</code> y te propone commit y push.</td></tr>
+        <tr><td>Haces balance</td><td>«¿Qué hice esta semana?»</td><td>Sesiones y commits de todos tus proyectos, día a día.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><b>Un proyecto sin ficha:</b> la primera vez, la IA te ofrece crear su <code>STATUS.md</code> analizando el código. Puedes nombrar los proyectos por un prefijo («tien» vale para «mi-tienda» si no hay otro).</div>
+
+    <h2 id="claude-code">Extras de Claude Code</h2>
+    <p>Se instalan con <code>projecthub instalar</code> y se omiten con <code>--sin-extras</code>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Extra</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><code>/proyectos</code></td><td>Panorama de todos tus proyectos y qué hacer hoy.</td></tr>
+        <tr><td><code>/retomar &lt;nombre&gt;</code></td><td>Vuelve a un proyecto donde lo dejaste.</td></tr>
+        <tr><td><code>/cerrar</code></td><td>Guarda el progreso en <code>STATUS.md</code> y propone commit y push.</td></tr>
+        <tr><td><code>/relevo</code></td><td>Deja el trabajo a medias anotado para otro chat o equipo.</td></tr>
+        <tr><td>Hook <code>SessionStart</code></td><td>Al abrir la sesión en un proyecto, Claude ya tiene su estado (medio segundo).</td></tr>
+        <tr><td>Hook <code>Stop</code></td><td>Recuerda <code>/cerrar</code> si hay commits sin anotar y el push si hay commits sin subir, una vez por sesión.</td></tr>
+        <tr><td>Hook <code>PreCompact</code></td><td>Antes de compactar deja un relevo automático, sin pisar uno escrito a mano.</td></tr>
+        <tr><td>Reglas globales</td><td>Un bloque breve en <code>~/.claude/CLAUDE.md</code> para que Claude use el hub en cualquier sesión.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="cli">Comandos</h2>
+    <p>La CLI <code>projecthub</code> sirve para preparar el equipo y ver tus proyectos sin abrir la IA.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Orden</th><th>Qué hace</th><th>Opciones</th></tr></thead>
+      <tbody>
+        <tr><td><code>instalar</code></td><td>Prepara este equipo. Se puede repetir.</td><td><a href="#instalar">ver arriba</a></td></tr>
+        <tr><td><code>dashboard</code></td><td>Abre el dashboard local en <code>http://localhost:4310</code>.</td><td><code>--puerto N</code> <code>--no-open</code></td></tr>
+        <tr><td><code>proyectos</code></td><td>Tabla con el estado de todos tus proyectos.</td><td><code>--json</code></td></tr>
+        <tr><td><code>informe</code></td><td>Lo hecho en los últimos días.</td><td><code>--dias N</code></td></tr>
+        <tr><td><code>sync</code></td><td>Sincroniza la configuración entre tus equipos.</td><td><code>--remote &lt;url&gt;</code></td></tr>
+        <tr><td><code>uso</code></td><td>Coste fijo en tokens y tokens devueltos por cada herramienta.</td><td></td></tr>
+        <tr><td><code>clientes</code></td><td>Clientes de IA conocidos y si tienen el servidor.</td><td></td></tr>
+        <tr><td><code>doctor</code></td><td>Comprueba la instalación y dice cómo arreglar lo que falle.</td><td></td></tr>
+        <tr><td><code>mcp</code></td><td>Arranca el servidor MCP (lo ejecutan tus clientes).</td><td></td></tr>
+        <tr><td><code>version</code></td><td>Muestra la versión.</td><td></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="herramientas">Herramientas MCP</h2>
+    <p>Lo que tu IA puede pedirle al hub. Todas aceptan el nombre del proyecto o un prefijo.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Herramienta</th><th>Para qué</th><th>Opciones</th></tr></thead>
+      <tbody>
+        <tr><td><code>list_projects</code></td><td>Panorama de todos los proyectos, o el tablero de tareas.</td><td><code>tareas</code> <code>project</code> <code>actualizar</code> <code>detalle</code></td></tr>
+        <tr><td><code>get_project_context</code></td><td>Retomar un proyecto o una tarea.</td><td><code>contexto</code> <code>detalle</code>: breve, git, completo · <code>diff</code> <code>tarea</code> <code>github</code> <code>actualizar</code></td></tr>
+        <tr><td><code>search</code></td><td>Buscar en notas, código o en todo.</td><td><code>en</code>: notas, codigo, todo · <code>project</code> <code>ruta</code> <code>tipo</code> <code>regex</code> <code>max</code></td></tr>
+        <tr><td><code>get_project_map</code></td><td>Estructura del repo, o una carpeta.</td><td><code>path</code></td></tr>
+        <tr><td><code>read_project_file</code></td><td>Leer un archivo, entero o por partes.</td><td><code>desde</code> <code>hasta</code> <code>seccion</code></td></tr>
+        <tr><td><code>update_status</code></td><td>Guardar la sesión, pasos, tareas y pruebas.</td><td><code>sesion</code> <code>completados</code> <code>nuevos_pasos</code> <code>estado</code> <code>decisiones</code> <code>problemas</code> <code>tarea</code> <code>pruebas</code> <code>prioridad</code> <code>descripcion</code> <code>fecha</code></td></tr>
+        <tr><td><code>save_handoff</code></td><td>Dejar el trabajo a medias.</td><td><code>haciendo</code> <code>siguiente</code> <code>hecho</code> <code>notas</code> <code>tarea</code> <code>pruebas</code></td></tr>
+        <tr><td><code>work_report</code></td><td>Lo hecho en los últimos días.</td><td><code>dias</code> <code>tareas</code></td></tr>
+        <tr><td><code>clone_project</code></td><td>Clonar un repo de tu GitHub que no tengas aquí.</td><td><code>repo</code></td></tr>
+      </tbody>
+    </table></div>
+    <h3>Tareas</h3>
+    <p>Una tarea se crea o actualiza con <code>update_status</code> y <code>tarea: {id, titulo, estado, prioridad, siguiente, criterios, depende_de, issue, pr}</code>. Los estados son <code>pendiente</code>, <code>en_curso</code>, <code>bloqueada</code>, <code>en_revision</code> y <code>hecha</code>. Las dependencias se escriben como <code>proyecto/id</code> y pueden ser de otro repo. Se guardan en <code>.projecthub/tareas.json</code>.</p>
+
+    <h2 id="avisos">Avisos</h2>
+    <p>Cada proyecto llega con sus avisos ordenados por urgencia. Cada uno trae la instrucción para la IA; el primero manda.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Aviso</th><th>Nivel</th><th>Cuándo salta</th></tr></thead>
+      <tbody>
+        <tr><td><code>commits_por_bajar</code> · <code>ramas_divergidas</code></td><td><span class="lvl alto">ALTO</span></td><td>Hay trabajo en el remoto que no está aquí. Propone <code>git pull</code> antes de nada.</td></tr>
+        <tr><td><code>sin_subir_en_otro_equipo</code></td><td><span class="lvl alto">ALTO</span></td><td>En tu otro equipo quedaron commits sin subir o cambios sin commit.</td></tr>
+        <tr><td><code>relevo_pendiente</code></td><td><span class="lvl alto">ALTO</span></td><td>Un chat anterior dejó trabajo a medias.</td></tr>
+        <tr><td><code>hub_desactualizado</code> · <code>hub_sin_instalar</code></td><td><span class="lvl alto">ALTO</span></td><td>El propio hub está desfasado o le falta instalar algo.</td></tr>
+        <tr><td><code>ficha_desactualizada</code></td><td><span class="lvl medio">MEDIO</span></td><td>Hay commits posteriores a la última vez que se anotó <code>STATUS.md</code>.</td></tr>
+        <tr><td><code>cambios_sin_commit</code> · <code>commits_sin_subir</code></td><td><span class="lvl medio">MEDIO</span></td><td>Hay trabajo que tu otro equipo no verá.</td></tr>
+        <tr><td><code>sin_status</code> · <code>sin_contexto</code></td><td><span class="lvl medio">MEDIO</span></td><td>Falta la ficha o el archivo de contexto. La IA se ofrece a crearlos.</td></tr>
+        <tr><td><code>no_editar</code> · <code>regla</code></td><td><span class="lvl info">INFO</span></td><td>Rutas generadas que no se tocan a mano y reglas propias del proyecto.</td></tr>
+        <tr><td><code>fuente_de_otro</code> · <code>tiene_fuentes</code></td><td><span class="lvl info">INFO</span></td><td>Relaciones entre repos: dónde se hace cada cambio.</td></tr>
+        <tr><td><code>rama_con_otro_nombre</code> · <code>rama_secundaria</code></td><td><span class="lvl info">INFO</span></td><td>La rama local no es la habitual.</td></tr>
+        <tr><td><code>contexto_largo</code> · <code>calidad_ficha</code></td><td><span class="lvl info">INFO</span></td><td>El archivo de contexto o la ficha cuestan demasiados tokens o están incompletos.</td></tr>
+        <tr><td><code>sin_prioridad</code> · <code>inactivo</code></td><td><span class="lvl info">INFO</span></td><td>Proyecto sin prioridad asignada, o más de 30 días sin tocar: pregunta si se archiva.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="archivos">Archivos y datos</h2>
+    <h3>En cada repo</h3>
+    <ul>
+      <li><code>STATUS.md</code>: estado, siguientes pasos y las 5 últimas sesiones. Las anteriores pasan a <code>HISTORY.md</code>.</li>
+      <li><code>.projecthub/relevo.md</code>: trabajo a medias de un chat. Se borra al cerrar la sesión.</li>
+      <li><code>.projecthub/tareas.json</code>: tareas del proyecto, si las usas.</li>
+    </ul>
+    <h3>En tu equipo (<code>~/.projecthub</code>)</h3>
+    <ul>
+      <li><code>config.json</code>: común a tus equipos. Cuenta de GitHub, repos ocultos y datos por proyecto: descripción, prioridad, rutas que no se editan y reglas.</li>
+      <li><code>local.json</code>: de este equipo. Carpetas de proyectos, nombre del equipo y token de GitHub opcional.</li>
+      <li><code>cache/</code>, <code>backups/</code>, <code>projects.json</code>: generados.</li>
+    </ul>
+    <p>Para usar otra carpeta, define la variable <code>PROJECTHUB_HOME</code>.</p>
+
+    <h2 id="equipos">Varios equipos</h2>
+    <p>El estado de cada proyecto viaja en su repo: <b>haz push al cerrar y pull al retomar</b>. El hub te lo recuerda con avisos y, si trabajas en dos equipos, avisa en uno de lo que quedó sin subir en el otro.</p>
+    <p>Para compartir también la configuración (prioridades, reglas, trabajo sin subir de cada equipo), crea un repo privado vacío y ejecuta en cada equipo:</p>
+    <div class="code"><button class="copy" data-copy="projecthub sync --remote <url-de-tu-repo-privado>">Copiar</button><pre>projecthub sync --remote &lt;url-de-tu-repo-privado&gt;</pre></div>
+    <p>Desde entonces el servidor baja la configuración al retomar y la sube al cerrar. El dashboard tiene un botón «Sincronizar» que enseña el plan antes de hacer nada y solo hace avances rápidos.</p>
+
+    <h2 id="actualizar">Actualizar</h2>
+    <div class="code"><button class="copy" data-copy="npm install -g projecthub-selu && projecthub instalar">Copiar</button><pre>npm install -g projecthub-selu
+projecthub instalar</pre></div>
+    <p>Después reinicia tu cliente de IA. Si el servidor en marcha se queda viejo, el propio hub te lo avisa, y <code>projecthub doctor</code> revisa todo lo demás.</p>
+
+    <h2 id="faq">Preguntas</h2>
+    <div class="faq">
+      <details><summary>¿Mis proyectos salen de mi ordenador?</summary><p>ProjectHub no envía nada por su cuenta: no tiene servidor ni telemetría. Lo que devuelve a tu IA forma parte de la conversación y, con un modelo en la nube, llega a su proveedor como cualquier mensaje.</p></details>
+      <details><summary>¿Hace commits o push por su cuenta?</summary><p>Nunca en tus proyectos. La IA te lo propone y tú confirmas. Las únicas escrituras de git son en su propia carpeta de datos, con <code>sync</code>.</p></details>
+      <details><summary>¿Y si ya tengo un CLAUDE.md o AGENTS.md?</summary><p>Mejor: el hub lo usa como archivo de contexto (cómo está hecho el proyecto) y la ficha añade dónde lo dejaste. Si crece demasiado, te avisa.</p></details>
+      <details><summary>¿Funciona con proyectos que no son de Node?</summary><p>Sí. Cualquier repo git: Java, Python, PHP, Go… Detecta el stack para describirlo, pero no depende de él.</p></details>
+      <details><summary>¿Cuánto cuesta en tokens tenerlo conectado?</summary><p>Unos 120 tokens de instrucciones y unos 1.700 de definiciones, que muchos clientes solo cargan cuando hacen falta. Lo ves con <code>projecthub uso</code>. <a href="{{href:savings}}">Mediciones completas</a>.</p></details>
+      <details><summary>¿Cómo lo desinstalo?</summary><p><code>npm uninstall -g projecthub-selu</code> y quita la entrada <code>project-hub</code> de la configuración de tus clientes (hay copias en <code>~/.projecthub/backups</code>). Las fichas de tus repos son Markdown normal y se quedan.</p></details>
+    </div>
+  </div>
+</div>
